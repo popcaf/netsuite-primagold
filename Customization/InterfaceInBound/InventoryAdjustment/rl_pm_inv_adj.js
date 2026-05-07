@@ -405,8 +405,16 @@ define(['N/record', 'N/search', 'N/runtime'], function (record, search, runtime)
     let value = context
     log.debug('value createTransactionn', value)
     try {
-      if (!value.internalid && apitype == 'put') {
-        throw 'Internal Id is required'
+      if (apitype == 'put') {
+        if (!value.tranid) {
+          throw 'Document Number (tranid) is required'
+        }
+        let searchedInternalId = searchTransactionByDocNumber(value.tranid)
+        log.debug('searchedInternalId', searchedInternalId)
+        if (!searchedInternalId) {
+          throw 'Transaction not found with document number: ' + value.tranid
+        }
+        value.internalid = searchedInternalId
       }
 
       let objectKeys = Object.keys(value)
@@ -456,42 +464,72 @@ define(['N/record', 'N/search', 'N/runtime'], function (record, search, runtime)
         sublistType = 'item'
       }
 
-      // Remove All Line 
+      // Zero out existing lines, save, then delete them and add the new ones.
+      // Setting adjustqtyby to 0 and clearing inventoryassignment, then saving,
+      // reverses the original inventory effect so the serial numbers are
+      // released. Otherwise re-adding the same serials fails with
+      // "serial numbers are already in inventory" because NetSuite validates
+      // serials at line-commit time against current DB state.
       if (value.internalid && value.item) {
         let lineCount = tranrec.getLineCount({
           sublistId: sublistType
         })
 
-        for (let i = lineCount - 1; i >= 0; i--) {
-          tranrec.selectLine({
-            sublistId: sublistType,
-            line: i
-          })
-
-          // if has subrecord
-          let subrecord = tranrec.getCurrentSublistSubrecord({
-            sublistId: sublistType,
-            fieldId: 'inventorydetail',
-            line: i
-          })
-
-          if (subrecord) {
-            let sublineCount = subrecord.getLineCount({
-              sublistId: 'inventoryassignment'
+        if (lineCount > 0) {
+          for (let i = 0; i < lineCount; i++) {
+            tranrec.selectLine({
+              sublistId: sublistType,
+              line: i
             })
 
-            for (let j = sublineCount - 1; j >= 0; j--) {
-              subrecord.removeLine({
-                sublistId: 'inventoryassignment',
-                line: j
+            let subrecord = tranrec.getCurrentSublistSubrecord({
+              sublistId: sublistType,
+              fieldId: 'inventorydetail'
+            })
+
+            if (subrecord) {
+              let sublineCount = subrecord.getLineCount({
+                sublistId: 'inventoryassignment'
               })
+              for (let j = sublineCount - 1; j >= 0; j--) {
+                subrecord.removeLine({
+                  sublistId: 'inventoryassignment',
+                  line: j
+                })
+              }
             }
+
+            tranrec.setCurrentSublistValue({
+              sublistId: sublistType,
+              fieldId: 'adjustqtyby',
+              value: 0
+            })
+
+            tranrec.commitLine({
+              sublistId: sublistType
+            })
           }
 
-          tranrec.removeLine({
-            sublistId: sublistType,
-            line: i
+          tranrec.save({
+            enableSourcing: true,
+            ignoreMandatoryFields: true
           })
+
+          tranrec = record.load({
+            type: 'inventoryadjustment',
+            isDynamic: true,
+            id: value.internalid
+          })
+
+          let cleanLineCount = tranrec.getLineCount({
+            sublistId: sublistType
+          })
+          for (let i = cleanLineCount - 1; i >= 0; i--) {
+            tranrec.removeLine({
+              sublistId: sublistType,
+              line: i
+            })
+          }
         }
       }
 
@@ -922,6 +960,33 @@ define(['N/record', 'N/search', 'N/runtime'], function (record, search, runtime)
       return results;
     } catch (error) {
       log.debug("🚀 ~ getInternal ~ error:", error);
+    }
+  }
+
+  function searchTransactionByDocNumber(docNumber) {
+    try {
+      const tranSearchObj = search.create({
+        type: 'inventoryadjustment',
+        filters: [
+          ['type', 'anyof', 'InvAdjst'],
+          'AND',
+          ['numbertext', 'is', docNumber],
+          'AND',
+          ['mainline', 'is', 'T']
+        ],
+        columns: ['internalid']
+      })
+
+      let internalid = null
+      tranSearchObj.run().each(function (result) {
+        internalid = result.getValue('internalid')
+        return false
+      })
+
+      return internalid
+    } catch (error) {
+      log.error('searchTransactionByDocNumber error', error)
+      return null
     }
   }
 
