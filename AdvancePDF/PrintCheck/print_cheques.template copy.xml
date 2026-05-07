@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<!DOCTYPE pdf PUBLIC "-//big.faceless.org//report" "report-1.1.dtd">
+<pdf>
+<#assign numformat = "#,##0.00">
+<#assign fontname = results.fontname>
+<#assign fontreg = results.fontreg?html>
+<#assign fontbol = results.fontbol?html>
+<head>
+    <!--<link name="NotoSansThai" type="font" subtype="opentype" src="${nsfont.NotoSansThai_Regular}" src-bold="${nsfont.NotoSansThai_Bold}" bytes="2" />-->
+    <link name="${fontname}" type="font" subtype="opentype" src="${fontreg}" src-bold="${fontbol}" bytes="2" />
+	<style type="text/css">* {
+        font-family: ${fontname}, NotoSansThai, sans-serif;
+		}
+        .check table {
+            position: relative;
+            overflow: hidden;
+            font-size: 8pt;
+        }
+		td p { align:left }
+		
+		@page {
+            size: 297mm 240mm; 
+			/ * Set the paper size: A4 (210mm 297mm), A3 (297mm 420mm), Cheque (88.9mm 180.34mm) The horizontal direction is reversed * /
+            padding: 0px 0px 0px;
+            margin-right: 32px;
+            margin-left: 32px;
+        }
+
+</style>
+</head>
+<!--<body padding="0.2in 0.2in 0.2in 0.2in" size="Letter-LANDSCAPE">--> <!--A4, Letter-->
+<!--<body header="nlheader" header-height="10%" footer="nlfooter" footer-height="20pt" padding="0.5in" size="Letter-LANDSCAPE">-->
+<!--<body padding="0.2in 0.2in 0.2in 0.2in" size="Letter">-->
+<body padding="0.2in 0.2in 0.2in 0.2in" size="Letter">
+<#if results.items?has_content>
+	<#list results.items as check>
+		<!--<div style="position: relative;font-family: Helvetica,sans-serif;top= -11pt;height: 250pt;width: 585pt;page-break-after: always;font-size: 8pt; border: 0px solid black;">--><!--page-break-inside: avoid-->
+		<div style="position: relative;font-family: ${fontname}, sans-serif;top= -11pt;height: 240pt;width: 480pt;page-break-after: always;font-size: 14pt; font-weight: bold; border: 0px solid black;">
+			<!--<table style="position: absolute;overflow: hidden;left: 525pt;top: 8pt;height: 7pt;width: 85pt;font-size: 8pt;">
+				<tr><td align="center">${check.checknumber}</td></tr>
+			</table>-->
+			<table style="position: absolute;overflow: hidden;left: 23pt;top: -10pt;height: 18pt;width: 90pt;border: 0px solid black;">
+				<tr><td>---------------------------------</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left: 23pt;top: -4pt;height: 18pt;width: 90pt;border: 0px solid black;">
+				<tr><td align="center">A/C PAYEE ONLY</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left: 23pt;top: 1pt;height: 18pt;width: 90pt;border: 0px solid black;">
+				<tr><td>---------------------------------</td></tr>
+			</table>
+
+			<!--<table style="position: absolute;overflow: hidden;left: 454pt;top: 12pt;height: 18pt;width: 80pt;border: 0px solid black;">
+				<tr><td align="right">${check.trandate}</td></tr>
+			</table>-->
+
+			<table style="position: absolute;overflow: hidden;left: 326pt;top: 0pt;height: 18pt;width: 20pt;border: 0px solid black;">
+				<tr><td align="center">${check.exttrandate[0]}</td></tr>
+			</table>
+			<table style="position: absolute;overflow: hidden;left: 344pt;top: 0pt;height: 18pt;width: 20pt;border: 0px solid black;">
+				<tr><td align="center">${check.exttrandate[1]}</td></tr>
+			</table>
+			<table style="position: absolute;overflow: hidden;left: 362pt;top: 0pt;height: 18pt;width: 20pt;border: 0px solid black;">
+				<tr><td align="center">${check.exttrandate[2]}</td></tr>
+			</table>
+			<table style="position: absolute;overflow: hidden;left: 381pt;top: 0pt;height: 18pt;width: 20pt;border: 0px solid black;">
+				<tr><td align="center">${check.exttrandate[3]}</td></tr>
+			</table>
+			<table style="position: absolute;overflow: hidden;left: 399pt;top: 0pt;height: 18pt;width: 20pt;border: 0px solid black;">	
+				<tr><td align="center">${check.exttrandate[4]}</td></tr>
+			</table>
+			<table style="position: absolute;overflow: hidden;left: 417pt;top: 0pt;height: 18pt;width: 20pt;border: 0px solid black;">	
+				<tr><td align="center">${check.exttrandate[5]}</td></tr>
+			</table>
+			<table style="position: absolute;overflow: hidden;left: 435pt;top: 0pt;height: 18pt;width: 20pt;border: 0px solid black;">	
+				<tr><td align="center">${check.exttrandate[6]}</td></tr>
+			</table>
+			<table style="position: absolute;overflow: hidden;left: 454pt;top: 0pt;height: 18pt;width: 20pt;border: 0px solid black;">	
+				<tr><td align="center">${check.exttrandate[7]}</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left: 42pt;top: 44pt;height: 18pt;width: 400pt;border: 0px solid black;">
+				<tr><td>${check.entity}</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left: 430pt;top: 45pt;height: 14pt;width: 45pt;border: 0px solid black;">
+				<tr><td align="right" >////////</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left: 430pt;top: 55pt;height: 14pt;width: 45pt;border: 0px solid black;">
+				<tr><td align="right">//////////</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left: 42pt;top: 68pt;height: 18pt;width: 430pt;border: 0px solid black;">
+				<tr><td>(${check.totalwordsth})</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left: 280pt;top: 96pt;height: 14pt;width: 190pt;border: 0px solid black;">
+				<tr>
+					<#assign iteamount = check.amount>
+                	<#assign iteamountnum = iteamount?number>
+					<td align="right">*** ${iteamountnum?string[numformat]} ***</td>
+				</tr>
+			</table>	
+
+			<!--<table style="position: absolute;overflow: hidden;left: 482pt;top: 125pt;height: 14pt;width: 90pt;border: 1px solid black;">
+				<tr><td align="right">${fontname}</td></tr>
+			</table>-->
+
+			<!--<table style="position: absolute;overflow: hidden;left: 482pt;top: 125pt;height: 14pt;width: 90pt;border: 0px solid black;">
+				<tr>
+					<td align="right">${check.exttrandate[0]} ${check.exttrandate[1]} ${check.exttrandate[2]} ${check.exttrandate[3]}
+					${check.exttrandate[4]} ${check.exttrandate[5]} ${check.exttrandate[6]} ${check.exttrandate[7]}    
+					</td>
+				</tr>
+			</table>-->
+		</div>
+	</#list>    
+</#if>  
+<!--<#function toNumber val>
+    <#if val?has_content && val?length gt 0 >
+        <#return val?html?replace('[^0-9.]','','r')?number >
+    <#else>
+        <#return 0 >
+    </#if>
+</#function>-->    
+</body>
+</pdf>

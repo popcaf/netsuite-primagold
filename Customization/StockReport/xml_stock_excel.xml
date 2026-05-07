@@ -1,0 +1,629 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <OfficeDocumentSettings xmlns="urn:schemas-microsoft-com:office:office">
+  <AllowPNG/>
+ </OfficeDocumentSettings>
+ <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+  <WindowHeight>10845</WindowHeight>
+  <WindowWidth>28800</WindowWidth>
+  <WindowTopX>32767</WindowTopX>
+  <WindowTopY>32767</WindowTopY>
+  <ProtectStructure>False</ProtectStructure>
+  <ProtectWindows>False</ProtectWindows>
+ </ExcelWorkbook>
+  <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Center"/>
+   <Borders/>
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="11"
+    ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="s31" ss:Name="Percent">
+   <NumberFormat ss:Format="0%"/>
+   <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+  <Style ss:ID="s31ch" ss:Name="Percentch">
+   <NumberFormat ss:Format="0%"/>
+   <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+  <Style ss:ID="s31total" ss:Name="PercentTotal">
+   <NumberFormat ss:Format="0%"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  
+  <Style ss:ID="s118">
+   <Font ss:FontName="Tahoma" x:Family="Swiss" ss:Bold="1"/>
+      <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s123">
+   <Font ss:FontName="Tahoma" x:Family="Swiss"/>
+  </Style>
+  <Style ss:ID="s184">
+   <Font ss:FontName="Tahoma" x:Family="Swiss" ss:Size="12" ss:Bold="1"/>
+  </Style>
+  <Style ss:ID="s185">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Tahoma" x:Family="Swiss" ss:Bold="1"/>
+  </Style>
+  <Style ss:ID="s187">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Tahoma" x:Family="Swiss"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s187Left">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Font ss:FontName="Tahoma" x:Family="Swiss"/>
+   <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+  <Style ss:ID="s187LeftTotal">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Font ss:FontName="Tahoma" x:Family="Swiss"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+  <Style ss:ID="s187Leftch">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Font ss:FontName="Tahoma" x:Family="Swiss"/>
+   <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+
+  <Style ss:ID="s188">
+   <Font ss:FontName="Tahoma" x:Family="Swiss"/>
+   <NumberFormat ss:Format="mmm\-yy"/>
+  </Style>
+  <Style ss:ID="s193">
+   <Font ss:FontName="Tahoma" x:Family="Swiss"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s194">
+   <Font ss:FontName="Tahoma" x:Family="Swiss" ss:Bold="1"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s195">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Bottom"/>
+   <Font ss:FontName="Tahoma" x:Family="Swiss" ss:Bold="1"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s196">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Font ss:FontName="Tahoma" x:Family="Swiss" ss:Bold="1"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s228">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Tahoma" x:Family="Swiss" ss:Bold="1" ss:Size="10"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s229">
+   <Alignment ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Tahoma" x:Family="Swiss" ss:Bold="1" ss:Size="10"/>
+   <Interior/>
+  </Style>
+  <Style ss:ID="s230">
+   <Alignment ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Tahoma" x:Family="Swiss" ss:Bold="1" ss:Size="10"/>
+   <Interior/>
+   <NumberFormat ss:Format="mmm\-yy"/>
+  </Style>
+  <Style ss:ID="s236">
+   <Borders/>
+   <Font ss:FontName="Tahoma" x:Family="Swiss" ss:Size="10"/>
+
+
+  </Style>
+
+<Style ss:ID="s236bold">
+   <Borders/>
+   <Font ss:FontName="Tahoma" x:Family="Swiss" ss:Bold="1" ss:Size="10"/>
+
+  </Style>
+
+  <Style ss:ID="s27" ss:Name="Comma">
+   <NumberFormat ss:Format="_(* #,##0.00_);_(* \(#,##0.00\);_(* &quot;-&quot;??_);_(@_)"/>
+  </Style>
+  <Style ss:ID="s73" ss:Parent="s27">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000"/>
+    <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s74" ss:Parent="s27">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000"/>
+    <NumberFormat ss:Format="0.0" />
+    <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s77" ss:Parent="s31">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000"/>
+    <NumberFormat ss:Format="Percent"/>
+  </Style>
+
+  <Style ss:ID="s77ch" ss:Parent="s31ch">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000"/>
+    <NumberFormat ss:Format="Percent"/>
+  </Style>
+
+  <Style ss:ID="s77total" ss:Parent="s31total">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000"/>
+    <NumberFormat ss:Format="Percent"/>
+  </Style>
+
+  
+
+
+
+  <Style ss:ID="s81">
+   <NumberFormat ss:Format="_(* #,##0.00_);_(* \(#,##0.00\);_(* &quot;-&quot;??_);_(@_)"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+  <Style ss:ID="s81bold">
+   <NumberFormat ss:Format="_(* #,##0.00_);_(* \(#,##0.00\);_(* &quot;-&quot;??_);_(@_)"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Tahoma" x:Family="Swiss" ss:Bold="1"/>
+  </Style>
+
+  <Style ss:ID="s84">
+   <NumberFormat ss:Format="_(* #,##0.0_);_(* \(#,##0.0\);_(* &quot;-&quot;??_);_(@_)"/>
+   <!-- <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders> -->
+  </Style>
+
+ <Style ss:ID="s82">
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+  <Style ss:ID="s731" ss:Parent="s81">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000"/>
+    <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s731ch" ss:Parent="s81">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000"/>
+    <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="s731bold" ss:Parent="s81">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000" ss:Bold="1" ss:Underline="Single"/>
+    <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+  <Style ss:ID="s731total" ss:Parent="s81">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000"/>
+    <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+  <Style ss:ID="s731boldDouble" ss:Parent="s81">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000" ss:Bold="1" ss:Underline="Double"/>
+    <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+  <Style ss:ID="s741" ss:Parent="s84">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000"/>
+    <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+  <Style ss:ID="s741ch" ss:Parent="s84">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000"/>
+    <Borders>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+  <Style ss:ID="s741total" ss:Parent="s84">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000"/>
+    <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+  <Style ss:ID="s741bold" ss:Parent="s84">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000" ss:Underline="Single"/>
+    <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+  
+
+  <Style ss:ID="s741boldDouble" ss:Parent="s84">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000" ss:Underline="Double"/>
+    <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+  <Style ss:ID="s751" ss:Parent="s82">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000"/>
+    <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+    <NumberFormat ss:Format="Percent"/>
+  </Style>
+
+  <Style ss:ID="s751boldDouble" ss:Parent="s82">
+   <Font ss:FontName="Aptos Narrow" x:Family="Swiss" ss:Size="10"
+    ss:Color="#000000" ss:Bold="1" ss:Underline="Double"/>
+    <NumberFormat ss:Format="Percent"/>
+    <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+  <Style ss:ID="toptop">
+    <Borders>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+
+
+ </Styles>
+<!-- <#assign unitcs = "s73">
+<#assign unitcsa = "s731">
+<#assign unitchild= "s731ch">
+<#assign unitcsaBold = "s731bold">
+<#assign unitcsatotal = "s731total">
+<#assign unitcsaBoldDLine = "s731bold">
+<#assign unit = JSON_Data.unit>
+  <#if unit == "One">
+    <#assign unitcs = "s73">
+    <#assign unitcsa = "s731">
+    <#assign unitchild = "s731ch">
+    <#assign unitcsaBold = "s731bold">
+    <#assign unitcsatotal = "s731total">
+    <#assign unitcsaBoldDLine = "s731boldDouble">
+
+  <#else>
+    <#assign unitcs = "s74">
+    <#assign unitcsa = "s741">
+    <#assign unitchild = "s741ch">
+    <#assign unitcsaBold = "s741bold">
+    <#assign unitcsatotal = "s741total">
+    <#assign unitcsaBoldDLine = "s741boldDouble">
+
+  </#if>
+
+<#assign netamount = 0>
+<#assign netamountLastYear = 0>
+<#assign netTotalEarlyYearAmount = 0>
+<#assign netTotalEarlyYearAmountLastYear = 0>
+<#assign netTotaldiffCurPeriodandBudget = 0> -->
+
+
+ <Worksheet ss:Name="Sheet1">
+  <Table x:FullColumns="1"
+   x:FullRows="1" ss:DefaultRowHeight="15">
+    <Column ss:Width="200"/>
+    <Column ss:Width="39.8"/>
+    <Column ss:Width="39.8"/>
+    <Column ss:Width="39.8"/>
+    <Column ss:Width="39.8"/>
+    <Column ss:Width="39.8"/>
+    <Column ss:Width="39.8"/>
+    <Column ss:Width="39.8"/>
+    <Column ss:Width="39.8"/>
+    <Column ss:Width="39.8"/>
+    <Column ss:Width="39.8"/>
+    <Column ss:Width="60"/>
+    <Column ss:Width="60"/>
+    <Column ss:Width="60"/>
+    <Column ss:Width="60"/>
+    <Column ss:Width="60"/>
+    <Column ss:Width="60"/>
+    <Column ss:Width="60"/>
+    <Column ss:Width="60"/>
+    <Column ss:Width="60"/>
+    <Column ss:Width="60"/>
+    <Column ss:Width="60"/>
+    <Column ss:Width="60"/>
+    <Column ss:Width="60"/>
+    <Column ss:Width="60"/>
+    <Column ss:Width="60"/>
+   <!-- <Column ss:AutoFitWidth="0" ss:Width="79.5"/> -->
+   <!-- <Column ss:AutoFitWidth="0" ss:Width="84"/> -->
+   <!-- <Column ss:Width="44.25"/> -->
+   <!-- <Column ss:Width="42.75" ss:Span="1"/> -->
+   <!-- <Column ss:Index="7" ss:Width="42"/> -->
+   <!-- <Column ss:Width="45" ss:Span="1"/> -->
+   <!-- <Column ss:Index="10" ss:Width="47.25" ss:Span="1"/> -->
+   <!-- <Column ss:Index="12" ss:Width="46.5" ss:Span="1"/> -->
+   <!-- <Column ss:Index="14" ss:Width="47.25"/> -->
+   <!-- <Column ss:AutoFitWidth="0" ss:Width="90.75"/> -->
+   <!-- <Column ss:AutoFitWidth="0" ss:Width="44.25" ss:Span="1"/> -->
+   <!-- <Column ss:Index="18" ss:Width="47.25" ss:Span="1"/> -->
+   <!-- <Column ss:Index="20" ss:Width="44.25" ss:Span="1"/> -->
+   <!-- <Column ss:Index="22" ss:Width="46.5" ss:Span="1"/> -->
+   <#assign type = JSON_Data.additional.type>
+  <#if type == "1">
+     <Row ss:Height="25.5">
+      <Cell ss:StyleID="s118" ><Data ss:Type="String">Product&#160;</Data></Cell>
+      <Cell ss:StyleID="s118"><Data ss:Type="String">Quantity</Data></Cell>
+      <Cell ss:StyleID="s118"><Data ss:Type="String">Weight</Data></Cell>
+      <Cell ss:StyleID="s118"><Data ss:Type="String">Cost</Data></Cell>
+      <Cell ss:StyleID="s118"><Data ss:Type="String">Price</Data></Cell>
+     </Row>
+
+    <#assign datas = JSON_Data.data>
+    <#list datas as data>
+    <Row>
+      <Cell ss:StyleID="s187Left"><Data ss:Type="String">${data.productcode}</Data></Cell>
+      <Cell ss:StyleID="s731"><Data ss:Type="Number">${data.quantity}</Data></Cell>
+      <Cell ss:StyleID="s731"><Data ss:Type="Number">${data.weight}</Data></Cell>
+      <Cell ss:StyleID="s731"><Data ss:Type="Number">${data.cost}</Data></Cell>
+      <Cell ss:StyleID="s731"><Data ss:Type="Number">${data.price}</Data></Cell>
+     </Row>
+
+    </#list>
+  </#if>
+
+  <#if type == "2">
+     <Row ss:Height="25.5">
+      <Cell ss:StyleID="s118" ><Data ss:Type="String">ชนิดสินค้า</Data></Cell>
+      <Cell ss:StyleID="s118" ><Data ss:Type="String">Product</Data></Cell>
+      <Cell ss:StyleID="s118"><Data ss:Type="String">Quantity</Data></Cell>
+      <Cell ss:StyleID="s118"><Data ss:Type="String">Weight</Data></Cell>
+      <Cell ss:StyleID="s118"><Data ss:Type="String">Cost</Data></Cell>
+      <Cell ss:StyleID="s118"><Data ss:Type="String">Price</Data></Cell>
+     </Row>
+  
+    <#assign datas = JSON_Data.data>
+    <#list datas as data>
+    <Row>
+      <Cell ss:StyleID="s187Left"><Data ss:Type="String">${data.submodel}</Data></Cell>
+      <Cell ss:StyleID="s187Left"><Data ss:Type="String">${data.productcode}</Data></Cell>
+      <Cell ss:StyleID="s731"><Data ss:Type="Number">${data.quantity}</Data></Cell>
+      <Cell ss:StyleID="s731"><Data ss:Type="Number">${data.weight}</Data></Cell>
+      <Cell ss:StyleID="s731"><Data ss:Type="Number">${data.cost}</Data></Cell>
+      <Cell ss:StyleID="s731"><Data ss:Type="Number">${data.price}</Data></Cell>
+     </Row>
+    
+    </#list>
+  </#if>
+
+  <#if type == "3">
+     <Row ss:Height="25.5">
+      <Cell ss:StyleID="s118" ><Data ss:Type="String">สาขา</Data></Cell>
+      <Cell ss:StyleID="s118" ><Data ss:Type="String">ชนิดสินค้า</Data></Cell>
+      <Cell ss:StyleID="s118" ><Data ss:Type="String">Product</Data></Cell>
+      <Cell ss:StyleID="s118"><Data ss:Type="String">Quantity</Data></Cell>
+      <Cell ss:StyleID="s118"><Data ss:Type="String">Weight</Data></Cell>
+      <Cell ss:StyleID="s118"><Data ss:Type="String">Cost</Data></Cell>
+      <Cell ss:StyleID="s118"><Data ss:Type="String">Price</Data></Cell>
+     </Row>
+
+    <#assign datas = JSON_Data.data>
+    <#list datas as data>
+    <Row>
+      <Cell ss:StyleID="s187Left"><Data ss:Type="String">${data.location}</Data></Cell>
+      <Cell ss:StyleID="s187Left"><Data ss:Type="String">${data.submodel}</Data></Cell>
+      <Cell ss:StyleID="s187Left"><Data ss:Type="String">${data.productcode}</Data></Cell>
+      <Cell ss:StyleID="s731"><Data ss:Type="Number">${data.quantity}</Data></Cell>
+      <Cell ss:StyleID="s731"><Data ss:Type="Number">${data.weight}</Data></Cell>
+      <Cell ss:StyleID="s731"><Data ss:Type="Number">${data.cost}</Data></Cell>
+      <Cell ss:StyleID="s731"><Data ss:Type="Number">${data.price}</Data></Cell>
+     </Row>
+
+    </#list>
+  </#if>
+
+  <#if type == "4">
+     <Row ss:Height="25.5">
+      <Cell ss:StyleID="s118" ><Data ss:Type="String">สาขา</Data></Cell>
+      <Cell ss:StyleID="s118" ><Data ss:Type="String">Product</Data></Cell>
+      <Cell ss:StyleID="s118" ><Data ss:Type="String">ชนิดสินค้า</Data></Cell>
+      <Cell ss:StyleID="s118" ><Data ss:Type="String">รหัสสินค้า</Data></Cell>
+      <Cell ss:StyleID="s118" ><Data ss:Type="String">ซีเรียล</Data></Cell>
+      <Cell ss:StyleID="s118" ><Data ss:Type="String">ขนาด</Data></Cell>
+      <Cell ss:StyleID="s118"><Data ss:Type="String">จำนวนชิ้น</Data></Cell>
+      <Cell ss:StyleID="s118"><Data ss:Type="String">น้ำหนัก g.</Data></Cell>
+      <Cell ss:StyleID="s118"><Data ss:Type="String">ราคาทุน</Data></Cell>
+     </Row>
+
+    <#assign datas = JSON_Data.data>
+    <#list datas as data>
+    <Row>
+      <Cell ss:StyleID="s187Left"><Data ss:Type="String">${data.location}</Data></Cell>
+      <Cell ss:StyleID="s187Left"><Data ss:Type="String">${data.productcode}</Data></Cell>
+      <Cell ss:StyleID="s187Left"><Data ss:Type="String">${data.submodel}</Data></Cell>
+      <Cell ss:StyleID="s187Left"><Data ss:Type="String">${data.item}</Data></Cell>
+      <Cell ss:StyleID="s187Left"><Data ss:Type="String">${data.serial}</Data></Cell>
+      <Cell ss:StyleID="s187Left"><Data ss:Type="String">${data.size}</Data></Cell>
+      <Cell ss:StyleID="s731"><Data ss:Type="Number">${data.quantity}</Data></Cell>
+      <Cell ss:StyleID="s731"><Data ss:Type="Number">${data.weight}</Data></Cell>
+      <Cell ss:StyleID="s731"><Data ss:Type="Number">${data.price}</Data></Cell>
+     </Row>
+
+    </#list>
+  </#if>
+  
+  
+    <!-- <Row>
+    <Cell ss:StyleID="s187Left"><Data ss:Type="String">${ap.name}</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">${ap.income}</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">${ap.budgetAmount}</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">${ap.incomeLastYear}</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">${ap.periodDiffBudget}</Data></Cell> 
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">${ap.periodDiff}</Data></Cell> 
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">${ap.incomeInYear}</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">${ap.budgetAmountInYear}</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">${ap.incomeInLastYear}</Data></Cell>
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">${ap.periodDiffBudgetInYear}</Data></Cell> 
+    <Cell ss:StyleID="s77"><Data ss:Type="Number">${ap.yearDiff}</Data></Cell> 
+    <Cell ss:StyleID="s185"/>
+    <Cell ss:StyleID="s185"/>
+    <Cell ss:StyleID="s185"/>
+    <Cell ss:StyleID="s118"/>
+    <Cell ss:StyleID="s185"/>
+    <Cell ss:StyleID="s118"/>
+    <Cell ss:StyleID="s185"/>
+    <Cell ss:StyleID="s118"/>
+    <Cell ss:StyleID="s185"/>
+   </Row> -->
+   
+   
+  </Table>
+  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+   <PageSetup>
+    <Header x:Margin="0.3"/>
+    <Footer x:Margin="0.3"/>
+    <PageMargins x:Bottom="0.75" x:Left="0.7" x:Right="0.7" x:Top="0.75"/>
+   </PageSetup>
+   <Selected/>
+   <Panes>
+    <Pane>
+     <Number>3</Number>
+     <ActiveRow>10</ActiveRow>
+     <ActiveCol>3</ActiveCol>
+    </Pane>
+   </Panes>
+   <ProtectObjects>False</ProtectObjects>
+   <ProtectScenarios>False</ProtectScenarios>
+  </WorksheetOptions>
+ </Worksheet>
+</Workbook>

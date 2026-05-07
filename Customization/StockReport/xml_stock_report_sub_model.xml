@@ -1,0 +1,214 @@
+<?xml version="1.0"?><!DOCTYPE pdf PUBLIC "-//big.faceless.org//report" "report-1.1.dtd">
+<pdf>
+<head>
+	<link name="NotoSans" type="font" subtype="truetype" src="${nsfont.NotoSans_Regular}" src-bold="${nsfont.NotoSans_Bold}" src-italic="${nsfont.NotoSans_Italic}" src-bolditalic="${nsfont.NotoSans_BoldItalic}" bytes="2" />
+    <link name="NotoSansThai" type="font" subtype="opentype" src="${nsfont.NotoSansThai_Regular}" src-bold="${nsfont.NotoSansThai_Bold}" bytes="2" />
+
+    <#assign additional = JSON_Data.additional>
+    <macrolist>
+        <macro id="nlheader">
+            <table class="header" width="100%">  
+                <tr>
+                    <td rowspan="4">
+ 
+                        <img src="${JSON_Data.logoUrl}" height="40px" width="110px" />
+
+                    </td>
+                    <td align="center" font-size="12px" height="20px">Inventory</td>
+                    <td rowspan="4">
+                        <table class="header" width="100%">  
+                            <tr>
+                                <td font-size="8px" width="65%" align="right" line-height="15px">Page : </td>
+                                <td font-size="8px" width="35%" align="left" line-height="15px"> <pagenumber/> / <totalpages/></td>
+                            </tr>
+                            <tr>
+                                <td font-size="8px" width="65%" align="right" line-height="15px">Date : </td>
+                                <td font-size="8px" width="35%" align="left" line-height="15px"> ${additional.currentDate} </td>
+                            </tr>
+                            <tr>
+                                <td font-size="8px" width="65%" align="right" line-height="15px">Time : </td>
+                                <td font-size="8px" width="35%" align="left" line-height="15px"> ${additional.time} </td>
+                            </tr>
+                            <tr>
+                                <td font-size="8px" width="65%" align="right" line-height="15px">REF_ID : </td>
+                                <td font-size="8px" width="35%" align="left" line-height="15px"> </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" font-size="12px">สิ้นสุดงวด เดือน${additional.monthWord}</td>
+                </tr>
+                <tr>
+                    <td align="center" font-size="12px" height="20px"></td>
+                </tr>
+                <tr>
+                    <td align="center" font-size="12px">รวมทุกสาขา แจกแจงชนิดสินค้า</td>
+                </tr>
+            </table>
+        </macro>
+    </macrolist>
+    <style type="text/css">
+        * {
+            font-family: NotoSans,NotoSansThai;
+		}
+		table {
+			font-size: 9pt;
+			table-layout: fixed;
+		}
+        th {
+            font-weight: bold;
+            font-size: 8pt;
+            text-align: center;
+            align: center;
+            vertical-align: middle;
+            padding: 5px 6px 3px;
+            background-color: #e3e3e3;
+            color: #333333;
+        }
+        td {
+            padding: 4px 6px;
+        }
+		td p { align:left }
+        b {
+            font-weight: bold;
+            color: #333333;
+        }
+        table.header td {
+            padding: 0px;
+            font-size: 10pt;
+        }
+        table.footer td {
+            padding: 0px;
+            font-size: 8pt;
+        }
+        table.itemtable th {
+            padding-bottom: 10px;
+            padding-top: 10px;
+        }
+        table.body td {
+            padding-top: 2px;
+        }
+        table.total {
+            page-break-inside: avoid;
+        }
+        tr.totalrow {
+            background-color: #e3e3e3;
+            line-height: 200%;
+        }
+        td.totalboxtop {
+            font-size: 12pt;
+            background-color: #e3e3e3;
+        }
+        td.addressheader {
+            font-size: 8pt;
+            padding-top: 6px;
+            padding-bottom: 2px;
+        }
+        td.address {
+            padding-top: 0px;
+        }
+        td.totalboxmid {
+            font-size: 28pt;
+            padding-top: 20px;
+            background-color: #e3e3e3;
+        }
+        td.totalboxbot {
+            background-color: #e3e3e3;
+            font-weight: bold;
+        }
+        span.title {
+            font-size: 28pt;
+        }
+        span.number {
+            font-size: 16pt;
+        }
+        span.itemname {
+            font-weight: bold;
+            line-height: 150%;
+        }
+        hr {
+            width: 100%;
+            color: #d3d3d3;
+            background-color: #d3d3d3;
+            height: 1px;
+        }
+
+        .datatable table {
+            width: 100%;
+            border: 0.5px solid black;
+        }
+
+        .datatable th, .datatable td {
+            border: 0.5px solid black;
+            padding: 5px;
+        }
+
+        .list-data {
+          border-width: 0 1px 0 0px !important;
+        }
+
+        .list-data-amount {
+          border-width: 0 0px 0 0px !important;
+        }
+
+        td.total {
+            border: 0px solid black;
+            border-bottom: 1px solid black;
+        }
+</style>
+</head>
+
+<#assign datas = JSON_Data.data>
+
+<body header="nlheader" header-height="8%" padding="0.5in 0.5in 0.5in 0.5in" size="A4">
+<!--  footer="nlfooter"  -->
+<!--  header-height="23%" -->
+<!-- footer-height="12%" -->
+   <!-- List Order -->
+
+    <table class="datatable" width="100%" style="border: 0.5px solid black;">
+        <thead>
+        <tr>
+            <th colspan="16" style="border: 0.5px solid black;" align="center" height="20px">ชนิดสินค้า</th>
+            <th colspan="16" style="border: 0.5px solid black;" align="center" height="20px">ผลิตภัณฑ์</th>
+            <th colspan="21" style="border: 0.5px solid black;" align="center" height="20px">QTY</th>
+            <th colspan="21" style="border: 0.5px solid black;" align="center" height="20px">WGT</th>
+            <th colspan="21" style="border: 0.5px solid black;" align="center" height="20px">COST</th>
+            <th colspan="21" style="border: 0.5px solid black;" align="center" height="20px">PRICE</th>
+        </tr>
+        </thead>
+
+        <#assign total_qty = 0>
+        <#assign total_weight = 0>
+        <#assign total_cost = 0>
+        <#assign total_price = 0>
+
+        <!-- Detail -->
+        <#list datas as data>
+            <tr>
+                <td colspan="16" style="border: 0.5px solid black;" align="left" height="20px">${data.submodel}</td>
+                <td colspan="16" style="border: 0.5px solid black;" align="left" height="20px">${data.productcode}</td>
+                <td colspan="21" style="border: 0.5px solid black;" align="right" height="20px">${data.quantity?number?string(",##0")}</td>
+                <td colspan="21" style="border: 0.5px solid black;" align="right" height="20px">${data.weight?number?string(",##0.00")}</td>
+                <td colspan="21" style="border: 0.5px solid black;" align="right" height="20px">${data.cost?number?string(",##0.00")}</td>
+                <td colspan="21" style="border: 0.5px solid black;" align="right" height="20px">${data.price?number?string(",##0.00")}</td>
+            </tr>
+            <#assign total_qty = total_qty + data.quantity?number>
+            <#assign total_weight = total_weight + data.weight?number>
+            <#assign total_cost = total_cost + data.cost?number>
+            <#assign total_price = total_price + data.price?number>
+        </#list>
+    </table>
+<!-- Total table -->
+    <table class="total" width="100%" style="border: 0px solid black;" border-bottom="1px solid black">
+        <tr>
+            <td colspan="32" align="left" height="20px">Total</td>
+            <td colspan="21" align="right" height="20px">${total_qty?string(",##0")}</td>
+            <td colspan="21" align="right" height="20px">${total_weight?string(",##0.00")}</td>
+            <td colspan="21" align="right" height="20px">${total_cost?string(",##0.00")}</td>
+            <td colspan="21" align="right" height="20px">${total_price?string(",##0.00")}</td>
+        </tr>
+    </table>
+</body>
+</pdf>

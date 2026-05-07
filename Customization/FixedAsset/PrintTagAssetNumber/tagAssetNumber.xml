@@ -1,0 +1,151 @@
+<?xml version="1.0"?><!DOCTYPE pdf PUBLIC "-//big.faceless.org//report" "report-1.1.dtd">
+
+<pdfset>
+
+<pdf>
+<head>
+	<link name="NotoSans" type="font" subtype="truetype" src="${nsfont.NotoSans_Regular}" src-bold="${nsfont.NotoSans_Bold}" src-italic="${nsfont.NotoSans_Italic}" src-bolditalic="${nsfont.NotoSans_BoldItalic}" bytes="2" />
+    <link name="NotoSansThai" type="font" subtype="opentype" src="${nsfont.NotoSansThai_Regular}" src-bold="${nsfont.NotoSansThai_Bold}" bytes="2" />
+    
+    <!-- <#assign font_tahoma_regular = JSON_Data.tahomafont> -->
+    <!-- <#assign font_tahoma_bold = JSON_Data.tahomabdfont> -->
+    <#assign font_tahoma_regular = "https://2927704.app.netsuite.com/core/media/media.nl?id=1781&amp;c=2927704&amp;h=LOfn0UlLmoUBzePruSOdUjxRao_ckEZMvQuV0Ul0XE4z-zwm&amp;_xt=.ttf">
+    <#assign font_tahoma_bold = "https://2927704.app.netsuite.com/core/media/media.nl?id=1782&amp;c=2927704&amp;h=BVrCHZR9SSbXryu3sMrW4AlmSRJjAMJZuNF73nzbaNHHc8p8&amp;_xt=.ttf">
+    
+    <link type="font" name="tohoma" subtype="TrueType"
+                src="${font_tahoma_regular?html}"
+                src-bold="${font_tahoma_bold?html}" />
+    
+    <macrolist>
+     
+    </macrolist>
+
+    <style type="text/css">
+        * {
+            font-family: tohoma, sans-serif;
+		}
+		table {
+			font-size: 9pt;
+			table-layout: fixed;
+		}
+        th {
+            font-weight: bold;
+            font-size: 8pt;
+            vertical-align: middle;
+            padding: 5px 6px 3px;
+            background-color: #e3e3e3;
+            color: #333333;
+        }
+        td {
+            font-size: 10px;
+        }
+		td p { align:left }
+        b {
+            font-weight: bold;
+            color: #333333;
+        }
+        
+        span.title {
+            font-size: 28pt;
+        }
+        span.number {
+            font-size: 16pt;
+        }
+        span.itemname {
+            font-weight: bold;
+            line-height: 150%;
+        }
+        hr {
+            width: 100%;
+            color: #d3d3d3;
+            background-color: #d3d3d3;
+            height: 1px;
+        }
+
+        .datatable thead tr {
+            border-width: 1px;
+            border-style: solid;
+            border-color: black;
+        }
+
+        .datatable thead tr th:first-child {
+            border-width: 0 1px 0 1px;
+            border-style: solid;
+            border-color: black;
+        }
+
+        .datatable thead tr th {
+            border-width: 0 1px 0 0;
+            border-style: solid;
+            border-color: black;
+        }
+
+        .datatable tbody tr.stocktable:last-child {
+            border-width: 0 0 1px 0;
+            border-style: solid;
+            border-color: black;
+        }
+
+        <!-- .datatable tbody tr td:first-child {
+            border-width: 0 1px 0 1px;
+        } -->
+
+        .datatable tbody .stocktable td {
+            border-width: 0 1px 0 0;
+            border-style: solid;
+            border-color: black;
+        }
+
+        .infotable {
+            border-width: 0.5px;
+            border-style: solid;
+            border-color: black;
+        }
+
+        .infotable th, .infotable td {
+            border: 0.5px solid black;
+        }
+
+
+
+        
+
+</style>
+</head>
+
+
+<body size="10cm 0in 0in 2.5cm" padding="0">
+  <table width="100%" padding="0">
+    <tr>
+      <td width="5cm" height="2.5cm" border="1" > 
+        <table width="100%">
+          <tr>
+            <td padding-top="0.3cm" padding-left="0" rowspan="4" colspan="35" > 
+              <img src="https://2927704.secure.netsuite.com/core/media/media.nl?id=2&amp;c=2927704&amp;h=6yc3ByL1AmkU5QeT3czZwG7XfuWPV8Np49DdybE-n3I5TVny" width="1.6cm" height="1.3cm" rotate="-90" />
+            </td>
+            <td align="center" colspan="65" > Asset Code NO. </td>
+          </tr>
+          <tr>
+            <td align="center" colspan="65" border="1" font-size="20px" padding="-2" margin="0"> 0123456 </td>
+          </tr>
+          <tr height="0cm">
+            <td align="center" colspan="65" > </td>
+          </tr>
+          <tr>
+            <td align="center" colspan="65" border="1"> test </td>
+          </tr>
+          <tr>
+            <td align="center" width="100%"> test test test test test test test test</td>
+          </tr>
+        </table>
+      </td>
+      <td width="5cm" height="2.5cm" border="1" > test</td>
+    </tr>
+  </table>
+  
+
+  
+</body>
+</pdf>
+
+</pdfset>

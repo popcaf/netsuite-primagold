@@ -1,0 +1,45 @@
+{
+  "barcode": "101N0115-01",
+  "serial": "7779",
+  "serial_detail": "",
+  "price": "9700.00",
+  "advance_price": "9700.00",
+  "advance_price_start_date": "2015-02-16",
+  "weight": "1.55",
+  "plant_id": "005",
+  "stock_external_id": "1803",
+  "cost": "15000.00",
+  "serial_custom_field": [
+    {
+      "name": "memo",
+      "value": ""
+    },
+    {
+      "name": "size",
+      "value": ""
+    },
+    {
+      "name": "size_ct",
+      "value": ""
+    },
+    {
+      "name": "shape",
+      "value": ""
+    },
+    {
+      "name": "color",
+      "value": ""
+    },
+    {
+      "name": "cogs",
+      "value": "15000.00"
+    },
+    {
+      "name": "clarity",
+      "value": ""
+    }
+  ],
+  "serial_custom_object": [],
+  "ref_doc": "ADJ25091234567901",
+  "memo": "TEST REF AND MEMO"
+}

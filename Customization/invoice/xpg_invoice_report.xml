@@ -1,0 +1,313 @@
+<?xml version="1.0"?>
+<!DOCTYPE pdf PUBLIC "-//big.faceless.org//report" "report-1.1.dtd">
+<pdfset>
+<#if JSON_DATA.status != "voided">
+<pdf>
+<head>
+    <link name="NotoSans" type="font" subtype="truetype" src="${nsfont.NotoSans_Regular}" src-bold="${nsfont.NotoSans_Bold}" src-italic="${nsfont.NotoSans_Italic}" src-bolditalic="${nsfont.NotoSans_BoldItalic}" bytes="2" />
+    <link name="NotoSansThai" type="font" subtype="opentype" src="${nsfont.NotoSansThai_Regular}" src-bold="${nsfont.NotoSansThai_Bold}" bytes="2" />
+    <macrolist>
+        <macro id="nlheader">
+            <table width="19.86cm" margin-top="2.1cm">
+                <tr>
+                    <td width="13.902cm" colspan="2"></td>
+                    <td width="5.958cm" rowspan="3">
+                        <table width="6.2cm">
+                            <tr height="0.7cm">
+                                <td width="3.6cm" colspan="2" align="right"></td>
+                                <td width="2.2cm" align="right"><span padding-left="0.7cm">หน้า<pagenumber/>of<totalpages/></span></td>
+                            </tr>
+                            <tr height="0.7cm">
+                                <td colspan="3" align="left"><span padding-left="1.5cm">${JSON_DATA.tranid}</span></td>
+                            </tr>
+                            <tr height="0.7cm">
+                                <td colspan="3" align="left"><span padding-left="1.5cm">${JSON_DATA.date}</span></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                </tr>
+            </table>
+            
+            <table width="19.86cm" padding-top="0.1cm">
+                <tr>
+                    <td width="11.916cm">
+                        <table width="11.516cm" margin-top=".1cm">
+                            <tr>
+                                <td min-height="0.4cm"><span padding-left="4.5cm">${JSON_DATA.taxid}</span></td>
+                            </tr>
+                            <tr>
+                                <td min-height="0.4cm" padding-top=".1cm"><span padding-left="3.5cm">${JSON_DATA.name} <#if JSON_DATA.condition != "Unnamed Address"> สาขาที่ ${JSON_DATA.label}<#else></#if></span></td>
+                            </tr>
+                            <tr>
+                                <td padding-top=".2cm" text-align="left">
+                                    <#if JSON_DATA.condition != "Unnamed Address">
+                                        <p style="text-indent: 2cm; text-align: left;">
+                                          ${JSON_DATA.number} ${JSON_DATA.room}
+                                          ${JSON_DATA.unit} ${JSON_DATA.floor} ${JSON_DATA.building}
+                                          ${JSON_DATA.village} ${JSON_DATA.alley}
+                                          ${JSON_DATA.villageno} ${JSON_DATA.road} ${JSON_DATA.bill2}
+                                          ${JSON_DATA.city} ${JSON_DATA.state} ${JSON_DATA.zip}
+                                        </p>
+                                    <#else>
+                                        <p style="text-indent: 2cm; text-align: left;">${JSON_DATA.addr}</p>
+                                    </#if>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td width="7.944cm">
+                        <table width="7.544cm">
+                            <tr>
+                                <td>สาขาที่ออกใบกำกับภาษีคือ สาขาที่ ${JSON_DATA.code}</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span>
+                                        ${JSON_DATA.brxaddr1} 
+                                        ${JSON_DATA.brxaddr2} 
+                                        ${JSON_DATA.brxcity} 
+                                        ${JSON_DATA.brxstate} 
+                                        ${JSON_DATA.brxzip}
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </macro>
+        <macro id="nlfooter">
+
+        </macro>
+    </macrolist>
+    <style>
+        * {
+            font-family: NotoSans, NotoSansThai, sans-serif;
+            font-size: 12px;
+	}
+        p, b {
+            padding: 0;
+            margin: 0;
+        }
+
+        .manuscript-body {
+            width: 100%; 
+            height: 70px;
+            border: 1px solid black;
+        }
+
+        .manuscript {
+            background: #999;
+            padding: 5px;
+            font-size: 20px;
+            font-weight: bold;
+            word-break: break-word;
+        } 
+    </style>
+</head>
+<body header="nlheader" header-height="27%" footer="nlfooter" footer-height="2.5cm" padding="0 1.5cm 0 .5cm" width="9in" height="11in">
+    <#assign firstRow = 0 />
+    <#assign num = 0 />
+    <#assign maxRow = 10 />
+    <#assign DataSize = JSON_DATA.item?size />
+    <#list JSON_DATA.item as item>
+        <#if item?index+1 == DataSize>
+            <#assign data = JSON_DATA.item[firstRow..(DataSize-1)] />
+            <table width="19.76cm" height="10.6cm">
+                <tr height="1.3cm">
+                    <th align="center" width="1cm"></th>
+                    <th align="center" width="4cm"></th>
+                    <th align="center" width="6cm"></th>
+                    <th align="center" width="2cm" padding-top="0.55cm">จำนวน</th>
+                    <th align="center" width="2cm" padding-top="0.55cm">น้ำหนัก</th>
+                    <th align="center" width="2.5cm" padding-top="0.55cm">ราคาต่อหน่วย</th>
+                    <th align="center" width="3.36cm"></th>
+                </tr>
+                <#list data as item>
+                <#assign num = num + 1>
+                    <tr margin-top=".1cm">
+                        <td align="center">${num}</td>
+                        <td text-align="right" style="white-space: nowrap;" padding-left="0.25cm">${item.item}</td>
+                        <td align="left">${item.desc?replace("\n", "<br />")}</td>
+                        <td align="center">${item.qty?number?string(",##0.00")}</td>
+                        <td align="center">${item.weight?number?string(",##0.00")}</td>
+                        <td align="right">
+                            <#if item.type != "Discount">
+                                ${item.rate?number?string(",##0.00")}
+                            <#else>
+                                <#if item.rate != "">
+                                    ${item.rate?number?string(",##0.00")}%
+                                <#else>
+                                </#if>
+                            </#if>
+                        </td>
+                        <td align="right">${item.amount?number?string(",##0.00")}</td>
+                    </tr>
+                </#list>
+                <#assign leftData = 10 - data?size />
+                <#if leftData gt 0>
+                    <#list 1..leftData as subitem>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    </#list>
+                </#if>
+            </table>
+            <table width="19.76cm" height="5.6cm" padding-top="0.2cm">
+                <tr>
+                    <td colspan="8" rowspan="4" width="12cm" padding-left="0.1cm" text-align="left" padding-top="1.1cm">${JSON_DATA.memo}</td>
+                    <td colspan="2" width="4.06cm"></td>
+                    <td rowspan="2" width="2.8cm" align="right" vertical-align="middle" padding-top="1.3cm"><p>${JSON_DATA.amount?number?string(",##0.00")}</p></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                    <td rowspan="2" align="right" vertical-align="middle" padding-top="0.5cm">${JSON_DATA.dist?number?string(",##0.00")}</td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                </tr>
+                <tr>
+                    <td colspan="8" rowspan="6"></td>
+                    <td colspan="2"></td>
+                    <td rowspan="2" align="right" vertical-align="middle" padding-top="0.6cm"><#if JSON_DATA.goldvat != "null">${JSON_DATA.goldvat?number?string(",##0.00")}<#else>0.00</#if></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                    <td rowspan="2" align="right" vertical-align="middle" padding-top="0.6cm">${JSON_DATA.nonvat?number?string(',##0.00')}</td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td align="right" padding-top="0.6cm">7%</td>
+                    <td rowspan="2" align="right" vertical-align="middle" padding-top="0.6cm">${JSON_DATA.vat?number?string(',##0.00')}</td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                </tr>
+                <tr>
+                    <td colspan="8" rowspan="4" vertical-align="middle" padding-top="0.3cm">${JSON_DATA.bamt}</td>
+                    <td colspan="2"></td>
+                    <td rowspan="2" align="right" vertical-align="middle" padding-top="0.3cm">${JSON_DATA.tamt?number?string(",##0.00")}</td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                </tr>
+            </table>
+    <#elseif item?index+1 == maxRow>
+            <#assign data = JSON_DATA.item[firstRow..maxRow] />
+            <table width="19.76cm" height="10.6cm">
+                <tr height="1.3cm">
+                    <th align="center" width="1cm"></th>
+                    <th align="center" width="4cm"></th>
+                    <th align="center" width="6cm"></th>
+                    <th align="center" width="2cm" padding-top="0.55cm">จำนวน</th>
+                    <th align="center" width="2cm" padding-top="0.55cm">น้ำหนัก</th>
+                    <th align="center" width="2.5cm" padding-top="0.55cm">ราคาต่อหน่วย</th>
+                    <th align="center" width="3.36cm"></th>
+                </tr>
+                <#if data?has_content>
+                <#list data as subitem>
+                    <#assign num = num + 1>
+                    <tr>
+                        <td align="center">${num}</td>
+                        <td text-align="right" style="white-space: nowrap;" padding-left="0.25cm">${subitem.item}</td>
+                        <td text-align="left">${subitem.desc?replace("\n", "<br />")}</td>
+                        <td align="center">${subitem.qty?number?string(",##0.00")}</td>
+                        <td align="center">${subitem.weight?number?string(",##0.00")}</td>
+                        <td align="right">
+                        <#if subitem.type != "Discount">
+                            ${subitem.rate?number?string(",##0.00")}
+                        <#else>
+                            <#if subitem.rate != "">
+                                ${subitem.rate?number?string(",##0.00")}%
+                            <#else>
+                            </#if>
+                        </#if>
+                        </td>
+                        <td align="right">${subitem.amount?number?string(",##0.00")}</td>
+                    </tr>
+                </#list>
+                </#if>
+            </table>
+            <table width="19.86cm" height="6.3cm">
+                <tr>
+                    <td colspan="8" rowspan="4" width="12cm" padding-left="0.1cm" text-align="left"></td>
+                    <td colspan="2" width="4.06cm"></td>
+                    <td rowspan="2" width="2.8cm" align="right" vertical-align="middle"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                    <td rowspan="2" align="right" vertical-align="middle"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                </tr>
+                <tr>
+                    <td colspan="8" rowspan="6"></td>
+                    <td colspan="2"></td>
+                    <td rowspan="2" align="right" vertical-align="middle"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                    <td rowspan="2" align="right" vertical-align="middle"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td align="right"></td>
+                    <td rowspan="2" align="right" vertical-align="middle"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                </tr>
+                <tr>
+                    <td colspan="8" rowspan="4" vertical-align="middle"></td>
+                    <td colspan="2"></td>
+                    <td rowspan="2" align="right" vertical-align="middle"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"></td>
+                </tr>
+            </table>
+            <#assign firstRow = maxRow + 1 />
+            <#assign maxRow = maxRow + 10 />
+        </#if>
+    </#list>
+</body>
+</pdf>
+<#else>
+<pdf>
+    <body>
+        <p align="center">error: "Printing failed: This report has been voided."</p>
+    </body>
+</pdf>
+</#if>
+</pdfset>

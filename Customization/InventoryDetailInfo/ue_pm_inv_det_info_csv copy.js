@@ -1,0 +1,1136 @@
+/**
+ *@NApiVersion 2.1
+ *@NScriptType UserEventScript
+ */
+define(['N/record', 'N/file', 'N/runtime', 'N/search', 'N/https', 'N/task'], function (record, file, runtime, search, https, task) {
+
+  function beforeLoad(context) {
+    const rec = context.newRecord;
+    try {
+      if (context.type == context.UserEventType.CREATE) {
+        if (rec.type == 'itemreceipt') {
+          let allItem = getAllItemAndSerial(rec, lineType(rec))
+          let searchInventorySerialResult = searchInventorySerial(allItem.map((item) => item.item), allItem.map((item) => item.serial))
+
+          allItem.forEach((item) => {
+            let searchInventorySerialResultFilter = searchInventorySerialResult.filter((ser) => ser.item == item.item && ser.inventorynumber == item.serial)
+
+            if (searchInventorySerialResultFilter.length) {
+              rec.setSublistValue({ sublistId: lineType(rec), fieldId: 'custcol_xpm_item_weight', line: item.line, value: searchInventorySerialResultFilter[0].weight })
+              rec.setSublistValue({ sublistId: lineType(rec), fieldId: 'custcol_xpm_item_size', line: item.line, value: searchInventorySerialResultFilter[0].size })
+              rec.setSublistValue({ sublistId: lineType(rec), fieldId: 'custcol_xpm_item_size_ct', line: item.line, value: searchInventorySerialResultFilter[0].sizect })
+              rec.setSublistValue({ sublistId: lineType(rec), fieldId: 'custcol_xpm_gems_shape', line: item.line, value: searchInventorySerialResultFilter[0].shape })
+              rec.setSublistValue({ sublistId: lineType(rec), fieldId: 'custcol_xpm_item_color', line: item.line, value: searchInventorySerialResultFilter[0].color })
+              rec.setSublistValue({ sublistId: lineType(rec), fieldId: 'custcol_xpm_po_item_rate', line: item.line, value: searchInventorySerialResultFilter[0].cogs })
+              rec.setSublistValue({ sublistId: lineType(rec), fieldId: 'custcol_xpm_item_clarity', line: item.line, value: searchInventorySerialResultFilter[0].clarity })
+              rec.setSublistValue({ sublistId: lineType(rec), fieldId: 'custcol_xpm_item_c_p_s', line: item.line, value: searchInventorySerialResultFilter[0].cps })
+              rec.setSublistValue({ sublistId: lineType(rec), fieldId: 'custcol_xpm_item_rap_dis', line: item.line, value: searchInventorySerialResultFilter[0].rap })
+              rec.setSublistValue({ sublistId: lineType(rec), fieldId: 'custcol_xpm_po_item_vendor_code', line: item.line, value: searchInventorySerialResultFilter[0].vendorcode })
+            }
+          })
+        }
+      }
+    } catch (error) {
+      log.error('beforeLoad error', error)
+    }
+  }
+
+  function beforeSubmit(context) {
+
+  }
+
+  function afterSubmit(context) {
+    const rec = context.newRecord;
+
+    try {
+      let params = {
+        id: rec.id,
+        type: rec.type
+      }
+
+      let count = 1
+
+
+      let has_serial_item = false
+      let has_inventory_item = false
+
+      let transrec = record.load({
+        type: rec.type,
+        id: rec.id,
+        isDynamic: true
+      })
+
+      let allItem = []
+
+      let linecount = transrec.getLineCount({ sublistId: lineType(transrec) })
+      for (let i = 0; i < linecount; i++) {
+        let item = transrec.getSublistValue({ sublistId: lineType(transrec), fieldId: 'item', line: i })
+        let is_serial = transrec.getSublistValue({ sublistId: lineType(transrec), fieldId: 'isserial', line: i })
+
+        if (is_serial == true || is_serial == 'T') {
+          has_serial_item = true
+        } else if (is_serial == false || is_serial == 'F') {
+          has_inventory_item = true
+        }
+
+        allItem.push({
+          item: item,
+          is_serial: is_serial
+        })
+      }
+
+      let interface_time = transrec.getValue('custbody_xpm_last_interface_time') || ''
+
+      log.debug('has_serial_item', has_serial_item)
+      log.debug('has_inventory_item', has_inventory_item)
+      log.debug('interface_time', interface_time)
+      let body = []
+
+      let searchItemResult = searchItem(allItem.map((item) => item.item))
+      log.debug('searchItemResult', searchItemResult)
+
+      if (has_inventory_item && !interface_time) {
+        return
+        try {
+          let plant_id = ''
+          let stockid = ''
+          for (let i = 0; i < linecount; i++) {
+            let is_serial = transrec.getSublistValue({ sublistId: lineType(transrec), fieldId: 'isserial', line: i })
+
+
+
+
+            if (is_serial == false || is_serial == 'F') {
+              let item_name = transrec.getSublistText({ sublistId: lineType(transrec), fieldId: 'item', line: i })
+              let item = transrec.getSublistValue({ sublistId: lineType(transrec), fieldId: 'item', line: i })
+              let quantity = transrec.getSublistValue({ sublistId: lineType(transrec), fieldId: 'adjustqtyby', line: i }) || transrec.getSublistValue({ sublistId: lineType(transrec), fieldId: 'quantity', line: i })
+              let location = transrec.getSublistValue({ sublistId: lineType(transrec), fieldId: 'location', line: i })
+
+              try {
+                if (stockid !== location) {
+                  // plant_id = rec.getValue('adjlocation') || rec.getValue('location')
+                  plant_id = location
+                  let searchLocationResult = searchLocation(plant_id)
+                  plant_id = searchLocationResult.length ? searchLocationResult[0].traninternalprefix : plant_id
+
+                  let locrec = record.load({
+                    type: 'location',
+                    id: location,
+                    isDynamic: true
+                  })
+
+                  let parent = locrec.getValue('custrecord_pm_location_parent')
+                  if (parent) {
+                    let parentrec = record.load({
+                      type: 'location',
+                      id: parent,
+                      isDynamic: true
+                    })
+                    plant_id = parentrec.getValue('traninternalprefix')
+                    stockid = locrec.id
+
+                  } else {
+                    plant_id = locrec.getValue('traninternalprefix')
+                    stockid = locrec.id
+                  }
+                }
+              } catch (error) {
+                log.error('get location error', error)
+              }
+
+              let barcode = ''
+
+              let itemFilter = searchItemResult.find((itemf) => itemf.internalId == item)
+              log.debug('itemFilter', itemFilter)
+              if (itemFilter) {
+                barcode = itemFilter?.itemid
+              }
+
+              body.push({
+                "barcode": barcode,
+                "plant_id": plant_id,
+                "stock_external_id": stockid.toString(),
+                "quantity": quantity
+              })
+            }
+          }
+
+          log.debug('body', body)
+
+          let searchApiKeyResult = searchApiKey()
+          if (searchApiKeyResult.length) {
+            const headers = {
+              "API-KEY": searchApiKeyResult[0].api_key,
+              "Content-Type": "application/json",
+            }
+            let endpoint = searchApiKeyResult[0].url + '/product/update_inventory_non_serial'
+
+            // if (context.type == context.UserEventType.CREATE) {
+            // Create Item
+            const response = https.post({
+              url: endpoint,
+              body: JSON.stringify(body),
+              headers: headers
+            })
+            createLog('Inventory Number', 'POST', body, response.body)
+          }
+          transrec.setValue('custbody_xpm_last_interface_time', new Date())
+          transrec.save()
+        } catch (error) {
+          log.error('Non-serial item API error', error)
+        }
+      }
+
+    } catch (error) {
+      log.error('MapReduce task error', error);
+    }
+
+    try {
+
+      // let params = {
+      //   id: rec.id,
+      //   type: rec.type
+      // }
+
+      // let mrTask = task.create({
+      //   scriptId: 'customscript_mr_pm_inv_det_info',
+      //   deploymentId: 'customdeploy_mr_pm_inv_det_info',
+      //   taskType: task.TaskType.MAP_REDUCE,
+      //   params: {
+      //     custscript_mr_pm_inv_det_params: params
+      //   }
+      // })
+
+      // mrTask.submit()
+
+      // return
+      let currec = record.load({
+        type: rec.type,
+        id: rec.id,
+        isDynamic: true
+      })
+
+
+      let allSerial = getAllItemAndSerialCur(currec, lineType(currec))
+      log.debug('allSerial', allSerial)
+      let searchInventorySerialResult = searchInventorySerial(allSerial.map((serial) => serial.item), allSerial.map((serial) => serial.serial))
+      allSerial.forEach((serial) => {
+        try {
+          let findSerial = searchInventorySerialResult.find((ser) => ser.item == serial.item && ser.inventorynumber == serial.serial)
+          let serialrec = record.load({
+            type: 'inventorynumber',
+            id: findSerial.internalId,
+            // isDynamic: true
+          })
+
+          if (serial.weight) serialrec.setValue('custitemnumber_pm_inv_number_weight', serial.weight)
+          if (serial.size) serialrec.setValue('custitemnumber_pm_inv_number_size', serial.size)
+          if (serial.sizect) serialrec.setValue('custitemnumber_pm_inv_number_ct', serial.sizect)
+          if (serial.shape) serialrec.setValue('custitemnumber_pm_inv_number_shape', serial.shape)
+          if (serial.color) serialrec.setValue('custitemnumber_pm_inv_number_color', serial.color)
+          if (serial.cogs) serialrec.setValue('custitemnumber_pm_inv_number_cogs', serial.cogs)
+          if (serial.clarity) serialrec.setValue('custitemnumber_pm_inv_number_clarity', serial.clarity)
+          if (serial.vendorcode) serialrec.setValue('custitemnumber_pm_item_number_vendor_code', serial.vendorcode)
+          if (serial.cps) serialrec.setValue('custitemnumber_pm_inv_number_cps', serial.cps)
+          if (serial.rapdis) serialrec.setValue('custitemnumber_pm_inv_number_rap', serial.rapdis)
+          // serialrec.setValue('custitemnumber_pm_inv_number_cps', serial.cps)
+          // serialrec.setValue('custitemnumber_pm_inv_number_rap', serial.rapdis)
+
+          if (serial.amount) serialrec.setValue('custitemnumber_pm_inv_number_price', serial.amount)
+          if (serial.kpi) serialrec.setValue('custitemnumber_pm_inv_number_price_kpi', serial.kpi)
+          let id = serialrec.save({
+            ignoreMandatoryFields: true,
+            enableSourcing: true,
+          })
+
+          log.debug('serial id', id)
+
+
+        } catch (error) {
+          log.error('Set Detail error', error)
+        }
+      })
+
+      let searchCertificateResult = searchCertificate(allSerial.map((serial) => serial.item), allSerial.map((serial) => serial.serial))
+      if (searchCertificateResult.length) {
+        searchCertificateResult.forEach((cer) => {
+          try {
+            let inventoryFilter = searchInventorySerialResult.find((ser) => ser.item == cer.item && ser.inventorynumber == cer.defferedserial)
+            if (inventoryFilter) {
+              record.submitFields({
+                type: 'customrecord_pm_item_cer',
+                id: cer.internalId,
+                values: {
+                  custrecord_pm_cer_serial: inventoryFilter.internalId
+                },
+              })
+            }
+          } catch (error) {
+            log.error('setCer error', error)
+          }
+        })
+      }
+
+      let searchMountingResult = searchMounting(allSerial.map((serial) => serial.item), allSerial.map((serial) => serial.serial))
+      if (searchMountingResult.length) {
+        searchMountingResult.forEach((mount) => {
+          try {
+            let inventoryFilter = searchInventorySerialResult.find((ser) => ser.item == mount.item && ser.inventorynumber == mount.defferedserial)
+            let certificateFilter = searchCertificateResult.filter((ser) => ser.item == mount.item && ser.defferedserial == mount.defferedserial)
+
+            if (inventoryFilter) {
+
+              if (certificateFilter.length) {
+                record.submitFields({
+                  type: 'customrecord_pm_mounting_info',
+                  id: mount.internalId,
+                  values: {
+                    custrecord_pm_mounting_info_serial: inventoryFilter.internalId,
+                    custrecord_pm_mounting_info_cer: certificateFilter[0]?.cerno
+                  },
+                })
+              } else {
+                record.submitFields({
+                  type: 'customrecord_pm_mounting_info',
+                  id: mount.internalId,
+                  values: {
+                    custrecord_pm_mounting_info_serial: inventoryFilter.internalId
+                  },
+                })
+              }
+            }
+          } catch (error) {
+            log.error('setMounting error', error)
+          }
+        })
+      }
+
+      let child_product = [...new Set(allSerial.map((serial) => {
+        return JSON.stringify({
+          item: serial.item,
+          size: serial.size,
+          color: serial.color,
+        })
+      }))
+      ].map((serial) => JSON.parse(serial))
+
+      //set amount in child product
+      child_product = child_product.map((serial) => {
+        let allItemFilter = allSerial.filter((ser) => {
+          return serial.item == ser.item && serial.size == ser.size && serial.color == ser.color
+        })
+        let amount = 0
+        if (allItemFilter.length) {
+          amount = allItemFilter[0].amount
+        }
+        return {
+          ...serial,
+          amount: amount
+        }
+      })
+
+      // let searchChildProductResult = searchChildProduct(child_product.map((serial) => serial.item), child_product.map((serial) => serial.color), child_product.map((serial) => serial.size))
+      // child_product.forEach((child) => {
+      //   try {
+      //     let childFilter = searchChildProductResult.find((ser) => ser.item == child.item && ser.color == child.color && ser.size == child.size)
+      //     log.debug('childFilter', childFilter)
+      //     if (childFilter) {
+      //       record.submitFields({
+      //         type: 'customrecord_pm_child_product',
+      //         id: childFilter.internalId,
+      //         values: {
+      //           custrecord_pm_child_product_price: child.amount
+      //         },
+      //       })
+      //     } else {
+      //       let childrec = record.create({
+      //         type: 'customrecord_pm_child_product',
+      //         isDynamic: true
+      //       })
+
+      //       childrec.setValue('custrecord_pm_child_product_item', child.item)
+      //       childrec.setValue('custrecord_pm_child_product_color', child.color)
+      //       childrec.setValue('custrecord_pm_child_product_size', child.size)
+      //       childrec.setValue('custrecord_pm_child_product_price', child.amount)
+      //       childrec.setValue('custrecord_pm_child_product_barcode', child.item + child.size + child.color)
+      //       childrec.save()
+
+      //     }
+      //   } catch (error) {
+      //     log.error('setChildProduct error', error)
+      //   }
+      // })
+
+      let ccurrec = record.load({
+        type: rec.type,
+        id: rec.id,
+      })
+
+    } catch (error) {
+      try {
+        let params = {
+          id: rec.id,
+          type: rec.type
+        }
+
+        // let mrTask = task.create({
+        //   scriptId: 'customscript_mr_pm_inv_det_info',
+        //   deploymentId: 'customdeploy_mr_pm_inv_det_info',
+        //   taskType: task.TaskType.MAP_REDUCE,
+        //   params: {
+        //     custscript_mr_pm_inv_det_params: params
+        //   }
+        // })
+
+        // mrTask.submit()
+        for (let i = 0; i < 5; i++) {
+          let params = {
+            id: rec.id,
+            type: rec.type
+          }
+          try {
+            let deploymentId = 'customdeploy_mr_pm_inv_det_info' + (i === 0 ? '' : '_' + (i + 1));
+
+            let mrTask = task.create({
+              scriptId: 'customscript_mr_pm_inv_det_info',
+              deploymentId: deploymentId,
+              taskType: task.TaskType.MAP_REDUCE,
+              params: {
+                custscript_mr_pm_inv_det_params: params
+              }
+            })
+            mrTask.submit()
+            count++
+            break
+          } catch (error) {
+            log.error('Create MapReduce Task error', error);
+          }
+        }
+
+      } catch (error) {
+        log.error('MapReduce task error', error);
+      }
+
+      log.error('after Submit error', error)
+    }
+
+    try {
+      for (let i = 0; i < 5; i++) {
+        let params = {
+          id: rec.id,
+          type: rec.type
+        }
+        try {
+          let deploymentId = 'customdeploy_mr_pm_inv_det_info' + (i === 0 ? '' : '_' + (i + 1));
+
+          let mrTask = task.create({
+            scriptId: 'customscript_mr_pm_inv_det_info',
+            deploymentId: deploymentId,
+            taskType: task.TaskType.MAP_REDUCE,
+            params: {
+              custscript_mr_pm_inv_det_params: params
+            }
+          })
+          mrTask.submit()
+          count++
+          break
+        } catch (error) {
+          log.error('Create MapReduce Task error', error);
+        }
+      }
+    } catch (error) {
+      log.error('Submit MapReduce Task error', error);
+    }
+
+  }
+
+  function getAllItemAndSerial(rec, lineType) {
+    try {
+      let line = rec.getLineCount({ sublistId: lineType })
+
+      let allItem = []
+      for (let i = 0; i < line; i++) {
+        // rec.selectLine({ sublistId: lineType, line: i })
+
+        let item = rec.getSublistValue({ sublistId: lineType, fieldId: 'item', line: i })
+        let item_text = rec.getSublistText({ sublistId: lineType, fieldId: 'item', line: i })
+        let amount = rec.getSublistValue({ sublistId: lineType, fieldId: 'unitcost', line: i })
+        if (rec.type == 'itemreceipt') {
+          amount = rec.getSublistValue({ sublistId: lineType, fieldId: 'unitcost', line: i })
+        }
+
+        let subrec = rec.getSublistSubrecord({ sublistId: lineType, fieldId: 'inventorydetail', line: i })
+        let sublineCount = subrec.getLineCount({ sublistId: 'inventoryassignment' })
+        let adjqty = 0
+        if (rec.type == "inventoryadjustment") {
+          adjqty = rec.getSublistValue({
+            sublistId: lineType,
+            fieldId: "adjustqtyby",
+            line: i,
+          });
+        }
+
+        if (sublineCount) {
+          for (let sline = 0; sline < sublineCount; sline++) {
+            // subrec.selectLine({ sublistId: 'inventoryassignment', line: sline })
+            let id = subrec.getSublistValue({ sublistId: 'inventoryassignment', fieldId: 'internalid', line: sline })
+            // let serial = subrec.getSublistValue({ sublistId: 'inventoryassignment', fieldId: 'issueinventorynumber', line: sline })
+            let serial_text = ''
+            if (rec.type == 'inventoryadjustment' || rec.type == 'itemreceipt') {
+              serial_text = subrec.getSublistText({ sublistId: 'inventoryassignment', fieldId: 'receiptinventorynumber', line: sline })
+            } else {
+              serial_text = subrec.getSublistText({ sublistId: 'inventoryassignment', fieldId: 'issueinventorynumber', line: sline })
+            }
+            let location = subrec.getSublistValue({ sublistId: 'inventoryassignment', fieldId: 'location', line: sline })
+            let line_id = subrec.getSublistValue({ sublistId: 'inventoryassignment', fieldId: 'lineid', line: sline })
+            let quantity = subrec.getSublistValue({ sublistId: 'inventoryassignment', fieldId: 'quantity', line: sline })
+            let status = subrec.getSublistValue({ sublistId: 'inventoryassignment', fieldId: 'status', line: sline })
+
+            if (adjqty < 0) {
+              serial_text = subrec.getSublistText({
+                sublistId: "inventoryassignment",
+                fieldId: "issueinventorynumber",
+                line: sline,
+              });
+            }
+
+            allItem.push({
+              item: item,
+              item_text: item_text,
+              id: id,
+              product_code: item,
+              serial: serial_text,
+              location: location,
+              line_id: line_id,
+              quantity: quantity,
+              adjqty: adjqty,
+              status: status,
+              amount: amount,
+              line: i
+            })
+          }
+        }
+      }
+
+      return allItem
+    } catch (error) {
+      log.error('getAllItemAndSerial error', error)
+      return []
+    }
+  }
+
+  function getAllItemAndSerialCur(rec, lineType) {
+    try {
+      let line = rec.getLineCount({ sublistId: lineType })
+
+      let itemArr = []
+      for (let i = 0; i < line; i++) {
+        let item = rec.getSublistValue({ sublistId: lineType, fieldId: 'item', line: i })
+        itemArr.push(item)
+      }
+
+      let searchItemResult = searchItemPrice(itemArr)
+      log.debug('searchItemResult', searchItemResult)
+
+
+      let allItem = []
+      for (let i = 0; i < line; i++) {
+        rec.selectLine({ sublistId: lineType, line: i })
+
+        let item = rec.getCurrentSublistValue({ sublistId: lineType, fieldId: 'item', line: i })
+        let subrec = rec.getCurrentSublistSubrecord({ sublistId: lineType, fieldId: 'inventorydetail', line: i })
+        let sublineCount = subrec.getLineCount({ sublistId: 'inventoryassignment' })
+        let weight = rec.getCurrentSublistValue({ sublistId: lineType, fieldId: 'custcol_xpm_item_weight', line: i })
+
+        // cal inventory detail price
+        // pergram = (avaragecost / itemweight) * weight
+        // perunit = avaragecost
+
+
+        let amount = ''
+        let kpi = ''
+        // if (rec.type == 'itemreceipt') {
+        //   amount = rec.getSublistValue({ sublistId: lineType, fieldId: 'custcol_xpm_po_item_rate', line: i })
+        // }
+
+        let itemFilter = searchItemResult.find((itemf) => itemf.internalId == item)
+        if (itemFilter) {
+          if (itemFilter.pricetype == '1') {
+            if (itemFilter.sell_price_avg) {
+              amount = itemFilter.sell_price_avg
+              kpi = itemFilter.kpi
+            }
+          } else if (itemFilter.pricetype == '2') {
+            // if (itemFilter.sell_price_avg && itemFilter.weight && weight) {
+            //   amount = (itemFilter.sell_price_avg / itemFilter.weight) * weight
+            // }
+
+            if (((itemFilter.sell_price_avg && itemFilter.weight) || itemFilter.price_per_gram_now) && weight) {
+              // amount = (itemFilter.sell_price_avg / itemFilter.weight) * weight;
+              amount = (itemFilter.price_per_gram_now || (itemFilter.sell_price_avg / itemFilter.weight)) * weight;
+            }
+
+
+            if (((itemFilter.kpi && itemFilter.weight) || itemFilter.price_per_gram_now_kpi) && weight) {
+              // kpi = (itemFilter.kpi / itemFilter.weight) * weight
+              kpi = (itemFilter.price_per_gram_now_kpi || (itemFilter.kpi / itemFilter.weight)) * weight
+              // kpi = itemFilter.kpi * weight
+            }
+          }
+
+        }
+
+        let size = rec.getCurrentSublistValue({ sublistId: lineType, fieldId: 'custcol_xpm_item_size', line: i })
+        let sizect = rec.getCurrentSublistValue({ sublistId: lineType, fieldId: 'custcol_xpm_item_size_ct', line: i })
+        let shape = rec.getCurrentSublistValue({ sublistId: lineType, fieldId: 'custcol_xpm_gems_shape', line: i })
+        let color = rec.getCurrentSublistValue({ sublistId: lineType, fieldId: 'custcol_xpm_item_color', line: i })
+        let cogs = rec.getSublistValue({ sublistId: lineType, fieldId: 'unitcost', line: i }) || rec.getCurrentSublistValue({ sublistId: lineType, fieldId: 'custcol_xpm_po_item_rate', line: i })
+        let clarity = rec.getCurrentSublistValue({ sublistId: lineType, fieldId: 'custcol_xpm_item_clarity', line: i })
+        let vendorcode = rec.getCurrentSublistText({ sublistId: lineType, fieldId: 'custcol_xpm_po_item_vendor_code', line: i })
+        // let cps = rec.getCurrentSublistValue({ sublistId: lineType, fieldId: 'custcol_xpm_item_c_p_s', line: i })
+        // let rapdis = rec.getCurrentSublistValue({ sublistId: lineType, fieldId: 'custcol_xpm_item_rap_dis', line: i })
+
+        if (sublineCount) {
+          for (let sline = 0; sline < sublineCount; sline++) {
+            subrec.selectLine({ sublistId: 'inventoryassignment', line: sline })
+            let id = subrec.getCurrentSublistValue({ sublistId: 'inventoryassignment', fieldId: 'internalid', line: sline })
+            // let serial = subrec.getCurrentSublistValue({ sublistId: 'inventoryassignment', fieldId: 'issueinventorynumber', line: sline })
+            let serial_text = ''
+            let serialid = subrec.getCurrentSublistValue({ sublistId: 'inventoryassignment', fieldId: 'receiptinventorynumber', line: sline })
+            if (rec.type == 'inventoryadjustment' || rec.type == 'itemreceipt') {
+              serial_text = subrec.getCurrentSublistText({ sublistId: 'inventoryassignment', fieldId: 'receiptinventorynumber', line: sline })
+              // serialid = subrec.getCurrentSublistValue({ sublistId: 'inventoryassignment', fieldId: 'receiptinventorynumber', line: sline })
+            } else {
+              serial_text = subrec.getCurrentSublistText({ sublistId: 'inventoryassignment', fieldId: 'issueinventorynumber', line: sline })
+            }
+            let location = subrec.getCurrentSublistValue({ sublistId: 'inventoryassignment', fieldId: 'location', line: sline })
+            let line_id = subrec.getCurrentSublistValue({ sublistId: 'inventoryassignment', fieldId: 'lineid', line: sline })
+            let quantity = subrec.getCurrentSublistValue({ sublistId: 'inventoryassignment', fieldId: 'quantity', line: sline })
+
+            if (quantity < 0) {
+              serialid = subrec.getCurrentSublistValue({
+                sublistId: "inventoryassignment",
+                fieldId: "issueinventorynumber",
+                line: sline,
+              });
+
+              serial_text = subrec.getCurrentSublistText({
+                sublistId: "inventoryassignment",
+                fieldId: "issueinventorynumber",
+                line: sline,
+              });
+            }
+
+
+            let status = subrec.getCurrentSublistValue({ sublistId: 'inventoryassignment', fieldId: 'status', line: sline })
+            allItem.push({
+              item: item,
+              id: id,
+              product_code: item,
+              serialid: serialid,
+              serial: serial_text,
+              location: location,
+              line_id: line_id,
+              quantity: quantity,
+              status: status,
+              weight: weight,
+              size: size,
+              sizect: sizect,
+              shape: shape,
+              color: color,
+              cogs: cogs,
+              clarity: clarity,
+              vendorcode: vendorcode,
+              // cps: cps,
+              // rapdis: rapdis,
+              amount: amount,
+              kpi: kpi,
+              line: i
+            })
+          }
+        }
+      }
+
+      return allItem
+    } catch (error) {
+      log.error('getAllItemAndSerial error', error)
+      return []
+    }
+  }
+
+  function lineType(rec) {
+    if (rec.type == 'inventorytransfer' || rec.type == 'inventoryadjustment') {
+      return 'inventory'
+    } else {
+      return 'item'
+    }
+  }
+
+  function searchInventorySerial(item, serial) {
+    try {
+      let filters = [["item", "anyof", item]];
+
+      log.debug("serial", serial);
+
+      let serialArr = [];
+      if (serial.length) {
+        serial.forEach((ser) => {
+          if (serialArr.length)
+            serialArr.push("OR", ["inventorynumber", "is", ser]);
+          else serialArr.push(["inventorynumber", "is", ser]);
+        });
+        filters.push("AND", serialArr);
+      }
+
+      log.debug("filters", filters);
+
+      var inventorynumberSearchObj = search.create({
+        type: "inventorynumber",
+        filters: filters,
+        columns: [
+          "internalid",
+          "item",
+          "inventorynumber",
+          "custitemnumber_pm_inv_number_weight",
+          "custitemnumber_pm_inv_number_size",
+          "custitemnumber_pm_inv_number_ct",
+          "custitemnumber_pm_inv_number_shape",
+          "custitemnumber_pm_inv_number_color",
+          "custitemnumber_pm_inv_number_cogs",
+          "custitemnumber_pm_inv_number_clarity",
+          "custitemnumber_pm_item_number_vendor_code",
+          "custitemnumber_pm_inv_number_cps",
+          "custitemnumber_pm_inv_number_rap",
+          "quantityavailable",
+          "isonhand",
+          "quantityonorder",
+          "quantityintransit"
+        ],
+      });
+
+      var results = [];
+      const pagedData = inventorynumberSearchObj.runPaged({
+        pageSize: 1000,
+      });
+
+      pagedData.pageRanges.forEach(function (pageRange) {
+        const page = pagedData.fetch({ index: pageRange.index });
+        page.data.forEach(function (result) {
+          results.push({
+            internalId: result.getValue("internalid"),
+            item: result.getValue("item"),
+            inventorynumber: result.getValue("inventorynumber"),
+            weight: result.getValue("custitemnumber_pm_inv_number_weight"),
+            size: result.getValue("custitemnumber_pm_inv_number_size"),
+            sizect: result.getValue("custitemnumber_pm_inv_number_ct"),
+            shape: result.getValue("custitemnumber_pm_inv_number_shape"),
+            color: result.getValue("custitemnumber_pm_inv_number_color"),
+            cogs: result.getValue("custitemnumber_pm_inv_number_cogs"),
+            clarity: result.getValue("custitemnumber_pm_inv_number_clarity"),
+            vendorcode: result.getValue(
+              "custitemnumber_pm_item_number_vendor_code"
+            ),
+            cps: result.getValue("custitemnumber_pm_inv_number_cps"),
+            rap: result.getValue("custitemnumber_pm_inv_number_rap"),
+            quantityavailable: result.getValue('quantityavailable'),
+            isonhand: result.getValue('isonhand'),
+            quantityonorder: result.getValue('quantityonorder'),
+            quantityintransit: result.getValue('quantityintransit')
+          });
+        });
+      });
+
+      return results;
+    } catch (error) {
+      log.error("searchInventorySerial error", error);
+      return [];
+    }
+  }
+
+  function searchItemPrice(id) {
+    try {
+      var itemSearchObj = search.create({
+        type: "item",
+        filters:
+          [
+            ["internalid", "anyof", id]
+          ],
+        columns:
+          [
+            "internalid",
+            "custitem_pm_pricetype",
+            "weight",
+            "custitem_pm_sell_price_avg",
+            'custitem_pm_gram_now',
+            'custitem_pm_gram_now_kpi',
+            "otherprices",
+
+          ]
+      })
+
+      var results = []
+      var val = []
+      var i = 0
+      // var resultSet = transactionSearchObj.run();
+      const pagedData = itemSearchObj.runPaged({
+        pageSize: 1000
+      });
+
+      pagedData.pageRanges.forEach(function (pageRange) {
+        const page = pagedData.fetch({ index: pageRange.index });
+        page.data.forEach(function (result) {
+          results.push({
+            internalId: result.getValue('internalid'),
+            pricetype: result.getValue('custitem_pm_pricetype'),
+            weight: result.getValue('weight'),
+            sell_price_avg: result.getValue('custitem_pm_sell_price_avg'),
+            price_per_gram_now: result.getValue('custitem_pm_gram_now'),
+            price_per_gram_kpi: result.getValue('custitem_pm_gram_now_kpi'),
+            kpi: result.getValue('price7')
+          })
+        });
+      });
+
+      return results;
+
+    } catch (error) {
+      log.debug('searchItem error', error)
+      return []
+    }
+  }
+
+  function searchCertificate(item, serial) {
+    try {
+      let filters = [
+        ["custrecord_pm_item_cer_parent", "anyof", item]
+      ]
+
+
+      if (serial.length) {
+        let serialFilter = []
+        serial.forEach((ser) => {
+          if (serialFilter.length) serialFilter.push("OR", ["custrecord_pm_cer_def_serial", "is", ser])
+          else serialFilter.push(["custrecord_pm_cer_def_serial", "is", ser])
+        })
+
+        if (serialFilter.length) {
+          filters.push('AND', serialFilter)
+        }
+      }
+
+
+      var customrecord_pm_item_cerSearchObj = search.create({
+        type: "customrecord_pm_item_cer",
+        filters: filters,
+        columns:
+          [
+            "internalid",
+            "custrecord_pm_item_cer_parent",
+            "custrecord_pm_cer_def_serial",
+            "custrecord_pm_cer_cernumber",
+          ]
+      })
+
+      var results = []
+      var val = []
+      var i = 0
+      // var resultSet = transactionSearchObj.run();
+      const pagedData = customrecord_pm_item_cerSearchObj.runPaged({
+        pageSize: 1000
+      });
+
+      pagedData.pageRanges.forEach(function (pageRange) {
+        const page = pagedData.fetch({ index: pageRange.index });
+        page.data.forEach(function (result) {
+          results.push({
+            internalId: result.getValue('internalid'),
+            item: result.getValue('custrecord_pm_item_cer_parent'),
+            defferedserial: result.getValue('custrecord_pm_cer_def_serial'),
+            cerno: result.getValue('custrecord_pm_cer_cernumber'),
+          })
+        });
+      });
+
+      return results;
+
+    } catch (error) {
+      log.debug('searchCertificate error', error)
+      return []
+    }
+  }
+
+  function searchMounting(item, serial) {
+    try {
+      let filters = [
+        ["custrecord_pm_mounting_info_item", "anyof", item]
+      ]
+
+
+      if (serial.length) {
+        let serialFilter = []
+        serial.forEach((ser) => {
+          if (serialFilter.length) serialFilter.push("OR", ["custrecord_pm_mounting_info_def_serial", "is", ser])
+          else serialFilter.push(["custrecord_pm_mounting_info_def_serial", "is", ser])
+        })
+
+        if (serialFilter.length) {
+          filters.push('AND', serialFilter)
+        }
+      }
+
+
+      var customrecord_pm_item_cerSearchObj = search.create({
+        type: "customrecord_pm_mounting_info",
+        filters: filters,
+        columns:
+          [
+            "internalid",
+            "custrecord_pm_mounting_info_item",
+            "custrecord_pm_mounting_info_def_serial",
+          ]
+      })
+
+      var results = []
+      var val = []
+      var i = 0
+      // var resultSet = transactionSearchObj.run();
+      const pagedData = customrecord_pm_item_cerSearchObj.runPaged({
+        pageSize: 1000
+      });
+
+      pagedData.pageRanges.forEach(function (pageRange) {
+        const page = pagedData.fetch({ index: pageRange.index });
+        page.data.forEach(function (result) {
+          results.push({
+            internalId: result.getValue('internalid'),
+            item: result.getValue('custrecord_pm_mounting_info_item'),
+            defferedserial: result.getValue('custrecord_pm_mounting_info_def_serial'),
+          })
+        });
+      });
+
+      return results;
+
+    } catch (error) {
+      log.debug('searchMounting error', error)
+      return []
+    }
+  }
+
+  function searchChildProduct(item, color, size) {
+    try {
+      let filter = [
+        ["custrecord_pm_child_product_item", "anyof", item],
+      ]
+
+      if (color.length) {
+        let colorFilter = []
+        color.forEach((ser) => {
+          if (colorFilter.length) colorFilter.push("OR", ["custrecord_pm_child_product_color", "is", ser])
+          else colorFilter.push(["custrecord_pm_child_product_color", "is", ser])
+        })
+
+        if (colorFilter.length) {
+          filter.push('AND', colorFilter)
+        }
+      }
+
+      if (size.length) {
+        let sizeFilter = []
+        size.forEach((ser) => {
+          if (sizeFilter.length) sizeFilter.push("OR", ["custrecord_pm_child_product_size", "is", ser])
+          else sizeFilter.push(["custrecord_pm_child_product_size", "is", ser])
+        })
+
+        if (sizeFilter.length) {
+          filter.push('AND', sizeFilter)
+        }
+      }
+
+      var customrecord_pm_child_productSearchObj = search.create({
+        type: "customrecord_pm_child_product",
+        filters: filter,
+        columns:
+          [
+            "internalid",
+            "custrecord_pm_child_product_eid",
+            "custrecord_pm_child_product_item",
+            "custrecord_pm_child_product_barcode",
+            "custrecord_pm_child_product_price",
+            "custrecord_pm_child_product_size",
+            "custrecord_pm_child_product_color"
+          ]
+      })
+
+      var results = []
+      var val = []
+      var i = 0
+      // var resultSet = transactionSearchObj.run();
+      const pagedData = customrecord_pm_child_productSearchObj.runPaged({
+        pageSize: 1000
+      });
+
+      pagedData.pageRanges.forEach(function (pageRange) {
+        const page = pagedData.fetch({ index: pageRange.index });
+        page.data.forEach(function (result) {
+          results.push({
+            internalId: result.getValue('internalid'),
+            eid: result.getValue('custrecord_pm_child_product_eid'),
+            item: result.getValue('custrecord_pm_child_product_item'),
+            barcode: result.getValue('custrecord_pm_child_product_barcode'),
+            price: result.getValue('custrecord_pm_child_product_price'),
+            size: result.getValue('custrecord_pm_child_product_size'),
+            color: result.getValue('custrecord_pm_child_product_color'),
+          })
+        });
+      });
+
+      return results;
+
+    } catch (error) {
+      log.debug('searchMounting error', error)
+      return []
+    }
+  }
+
+  function searchLocation(id) {
+    try {
+      var locationSearchObj = search.create({
+        type: "location",
+        filters:
+          [
+            ["internalid", "anyof", id]
+          ],
+        columns:
+          [
+            "internalid",
+            "traninternalprefix"
+          ]
+      });
+
+      var results = []
+      const pagedData = locationSearchObj.runPaged({
+        pageSize: 1000
+      });
+
+      pagedData.pageRanges.forEach(function (pageRange) {
+        const page = pagedData.fetch({ index: pageRange.index });
+        page.data.forEach(function (result) {
+          results.push({
+            internalId: result.getValue('internalid'),
+            traninternalprefix: result.getValue('traninternalprefix')
+          })
+        });
+      });
+
+      return results;
+    } catch (error) {
+      log.error('searchInventorySerial error', error)
+      return []
+    }
+  }
+
+  function searchApiKey() {
+    try {
+      var apikey = search.create({
+        type: "customrecord_pm_api_key",
+        filters: [
+          ["custrecord_pm_account_id", "is", runtime.accountId],
+        ],
+        columns:
+          [
+            "internalid",
+            "name",
+            "custrecord_pm_url",
+            "custrecord_pm_api_key"
+          ]
+      });
+
+      var results = []
+      const pagedData = apikey.runPaged({
+        pageSize: 1000
+      });
+
+
+      pagedData.pageRanges.forEach(function (pageRange) {
+        const page = pagedData.fetch({ index: pageRange.index });
+        page.data.forEach(function (result) {
+          results.push({
+            internalId: result.getValue('internalid'),
+            name: result.getValue('name'),
+            url: result.getValue('custrecord_pm_url'),
+            api_key: result.getValue('custrecord_pm_api_key')
+          })
+        });
+      });
+
+      return results;
+    } catch (error) {
+      log.debug('apikey error', error)
+      return []
+    }
+  }
+
+  function searchItem(id) {
+    try {
+      var itemSearchObj = search.create({
+        type: "item",
+        filters:
+          [
+            ["internalid", "anyof", id]
+          ],
+        columns:
+          [
+            "internalid",
+            "itemid"
+          ]
+      });
+
+      var results = []
+      const pagedData = itemSearchObj.runPaged({
+        pageSize: 1000
+      });
+
+
+      pagedData.pageRanges.forEach(function (pageRange) {
+        const page = pagedData.fetch({ index: pageRange.index });
+        page.data.forEach(function (result) {
+          results.push({
+            internalId: result.getValue('internalid'),
+            itemid: result.getValue('itemid')
+          })
+        });
+      });
+
+      return results;
+    } catch (error) {
+      log.debug('apikey error', error)
+      return []
+    }
+  }
+
+  function createLog(type, method, body, response) {
+    try {
+      let rec = record.create({
+        type: 'customrecord_pm_api_log',
+        isDynamic: true
+      })
+
+      rec.setText('custrecord_pm_api_log_rec_type', type)
+      rec.setText('custrecord_pm_api_log_method', method)
+      rec.setValue('custrecord_pm_api_transfer_type', 2)
+      rec.setValue('custrecord_pm_api_log_body', JSON.stringify(body))
+      rec.setValue('custrecord_pm_api_log_response', JSON.stringify(response))
+
+      rec.save()
+    } catch (error) {
+      log.error('createLog error', error)
+    }
+  }
+
+  return {
+    beforeLoad: beforeLoad,
+    // beforeSubmit: beforeSubmit,
+    afterSubmit: afterSubmit
+  }
+});

@@ -1,0 +1,15 @@
+{
+    "netSuiteUpload.restlet": "https://2927704.restlets.api.netsuite.com/app/site/hosting/restlet.nl?script=216&deploy=1",
+  
+    "netSuiteUpload.rootDirectory": "./SuiteScripts",
+  
+    // "netSuiteUpload.tempFolder": "./SuiteScripts",
+    // "netSuiteUpload.authentication": "NLAuth nlauth_account=<ACCOUNTID>, nlauth_email=<LOGIN>, nlauth_signature=<PASSWORD>, nlauth_role=<ROLE>",
+  
+    "netSuiteUpload.netSuiteKey": "1df702250d2ecba20748e0b585840d2081f18f5203ce9153a1262bd480d8345c",
+    "netSuiteUpload.netSuiteSecret": "21b92e4169781e291330c0e75016491f4f2fb3c7f3edf7daabece443113d648f",
+    "netSuiteUpload.consumerToken": "086cf7156d5cfff564ab120fadc07068eacf5b87f8fbced30ceae8e1fb877fc7",
+    "netSuiteUpload.consumerSecret": "15fb2a7bba3bff3f790df4ecaa9cc6dc7e1fec128e117896d2269189b5aff07d",
+    "netSuiteUpload.realm": "2927704",
+  }
+  

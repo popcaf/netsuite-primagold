@@ -1,0 +1,150 @@
+<?xml version="1.0"?>
+<!DOCTYPE pdf PUBLIC "-//big.faceless.org//report" "report-1.1.dtd">
+<pdf>
+
+<head>
+		<#assign Thsarabun="https://2761879.app.netsuite.com/core/media/media.nl?id=18829&amp;c=2761879&amp;h=YQclWPLvIEZRQOZ73Z9bCqIhiF4nnVdc3vKZVYVEiv25ihUe&amp;_xt=.ttf"/>
+		<#assign ThsarabunBold="https://2761879.app.netsuite.com/core/media/media.nl?id=18828&amp;c=2761879&amp;h=9PYwPdzj1wfb7xXmFk_vYjewZ5RuQiTR5kiGQ9nId-6XOtd1&amp;_xt=.ttf"/>
+    <!-- <link name="NotoSansThai" type="font" subtype="opentype" src="${nsfont.NotoSansThai_Regular}" src-bold="${nsfont.NotoSansThai_Bold}" bytes="2" /> -->
+    <link name="Thsarabun" type="font" subtype="opentype" src="${Thsarabun}" src-bold="${ThsarabunBold}" bytes="2" />
+
+	<style type="text/css">* {
+        font-family:  Thsarabun;
+		}
+        .check table {
+            position: relative;
+            overflow: hidden;
+            font-size: 8pt;
+        }
+		td p { align:left }
+		
+		@page {
+            size: 297mm 240mm; 
+			/ * Set the paper size: A4 (210mm 297mm), A3 (297mm 420mm), Cheque (88.9mm 180.34mm) The horizontal direction is reversed * /
+            padding: 0px 0px 0px;
+            margin-right: 32px;
+            margin-left: 32px;
+        }
+
+</style>
+</head>
+
+<#assign result = JSON_Data.data>
+
+<!-- <body padding="0in 0in 0in 0in" width="23.5cm" height="8.9cm"> -->
+<!-- <body padding="5.65cm 0in 0in 6.3cm" size="A4-landscape"> -->
+<body padding="0in 0in 0in 0in" size="A4-landscape">
+
+
+
+	<#if result?has_content>
+		<#list result as item>
+
+		
+		<div style="position: relative;font-family: Thsarabun;top= -11pt;height: 240pt;width: 480pt;page-break-after: always;font-size: 14pt; font-weight: bold; border: 0px solid black;">
+			<!-- <table style="position: absolute;overflow: hidden;left:2cm;top: 1.0cm;height: 18pt;width: 90pt;border: 0px solid black;font-size:10pt;">
+				<tr><td align="left" >${item.date}</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left:2cm;top: 1.8cm;height: 18pt;width: 90pt;border: 0px solid black;font-size:10pt;">
+				<tr><td align="left" style="word-break: break-all;">${item.entity_name}</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left:2cm;top: 3.2cm;height: 18pt;width: 90pt;border: 0px solid black;font-size:10pt;">
+				<tr>
+					<td align="left">*** ${item.amount?number?string(",##0.00")} ***</td>
+				</tr>
+			</table> -->
+			
+			<!--  -->
+			<#if item.ac == "true">
+
+			<table style="position: absolute;overflow: hidden;left: 5.5cm;top: 0.3cm;height: 18pt;width: 90pt;border: 0px solid black;">
+				<tr><td>---------------------------------</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left: 5.5cm;top: 0.5cm;height: 18pt;width: 90pt;border: 0px solid black;">
+				<tr><td align="center">A/C PAYEE ONLY</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left: 5.5cm;top: 0.7cm;height: 18pt;width: 90pt;border: 0px solid black;">
+				<tr><td>---------------------------------</td></tr>
+			</table>
+			</#if>
+<!--  -->
+
+			<table style="position: absolute;overflow: hidden;left: 12cm;top: 0.6cm;height: 18pt;width: 20pt;border: 0px solid black;">
+				<tr><td align="center">${item.d1}</td></tr>
+			</table>
+			<table style="position: absolute;overflow: hidden;left: 12.6cm;top: 0.6cm;height: 18pt;width: 20pt;border: 0px solid black;">
+				<tr><td align="center">${item.d2}</td></tr>
+			</table>
+			<table style="position: absolute;overflow: hidden;left: 13.3cm;top: 0.6cm;height: 18pt;width: 20pt;border: 0px solid black;">
+				<tr><td align="center">${item.m1}</td></tr>
+			</table>
+			<table style="position: absolute;overflow: hidden;left: 13.9cm;top: 0.6cm;height: 18pt;width: 20pt;border: 0px solid black;">
+				<tr><td align="center">${item.m2}</td></tr>
+			</table>
+			<table style="position: absolute;overflow: hidden;left: 14.6cm;top: 0.6cm;height: 18pt;width: 20pt;border: 0px solid black;">	
+				<tr><td align="center">${item.y1}</td></tr>
+			</table>
+			<table style="position: absolute;overflow: hidden;left: 15.2cm;top: 0.6cm;height: 18pt;width: 20pt;border: 0px solid black;">	
+				<tr><td align="center">${item.y2}</td></tr>
+			</table>
+			<table style="position: absolute;overflow: hidden;left: 15.8cm;top: 0.6cm;height: 18pt;width: 20pt;border: 0px solid black;">	
+				<tr><td align="center">${item.y3}</td></tr>
+			</table>
+			<table style="position: absolute;overflow: hidden;left: 16.4cm;top: 0.6cm;height: 18pt;width: 20pt;border: 0px solid black;">	
+				<tr><td align="center">${item.y4}</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left:  3.5cm;top: 2.1cm;height: 18pt;width: 400pt;border: 0px solid black;">
+				<tr><td>${item.entity_name?replace("&", "&amp;")}</td></tr>
+			</table>
+
+			<!--  -->
+
+			<table style="position: absolute;overflow: hidden;left: 15.7cm;top: 1.9cm;height: 14pt;width: 45pt;border: 0px solid black;">
+				<tr><td align="right" >////////</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left: 15.7cm;top: 2.2cm;height: 14pt;width: 45pt;border: 0px solid black;">
+				<tr><td align="right">//////////</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left: 15.7cm;top: 2.5cm;height: 14pt;width: 45pt;border: 0px solid black;">
+				<tr><td align="right">//////////</td></tr>
+			</table>
+			<#if item.ac == "true">
+
+			<table style="position: absolute;overflow: hidden;left: 6.5cm;top: 5.3cm;height: 18pt;width: 90pt;border: 0px solid black;">
+				<tr><td>---------------------------------</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left: 6.5cm;top: 5.5cm;height: 18pt;width: 90pt;border: 0px solid black;">
+				<tr><td align="center">A/C PAYEE ONLY</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left: 6.5cm;top: 5.7cm;height: 18pt;width: 90pt;border: 0px solid black;">
+				<tr><td>---------------------------------</td></tr>
+			</table>
+				</#if>
+			<!--  -->
+
+			<table style="position: absolute;overflow: hidden;left: 3.5cm;top: 3cm;height: 18pt;width: 430pt;border: 0px solid black;">
+				<tr><td>(${item.bahtText})</td></tr>
+			</table>
+
+			<table style="position: absolute;overflow: hidden;left: 12.5cm;top: 3.9cm;height: 4cm;width: 190pt;border: 0px solid black;">
+				<tr>
+					
+					<td align="left">*** ${item.amount?number?string(",##0.00")} ***</td>
+				</tr>
+			</table>	
+			</div>
+
+		</#list>
+	</#if>
+
+</body>
+</pdf>

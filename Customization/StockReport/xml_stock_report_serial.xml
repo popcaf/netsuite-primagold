@@ -1,0 +1,327 @@
+<?xml version="1.0"?><!DOCTYPE pdf PUBLIC "-//big.faceless.org//report" "report-1.1.dtd">
+<pdfset>
+
+<#assign newData = JSON_Data.data>
+<#list newData as data>
+
+<pdf>
+<head>
+	<link name="NotoSans" type="font" subtype="truetype" src="${nsfont.NotoSans_Regular}" src-bold="${nsfont.NotoSans_Bold}" src-italic="${nsfont.NotoSans_Italic}" src-bolditalic="${nsfont.NotoSans_BoldItalic}" bytes="2" />
+    <link name="NotoSansThai" type="font" subtype="opentype" src="${nsfont.NotoSansThai_Regular}" src-bold="${nsfont.NotoSansThai_Bold}" bytes="2" />
+
+    <#assign additional = JSON_Data.additional>
+    <macrolist>
+        <macro id="nlheader">
+            <table class="header" width="100%">  
+                <tr>
+                    <td rowspan="6">
+ 
+                        <img src="${JSON_Data.logoUrl}" height="40px" width="110px" />
+
+                    </td>
+                    <td align="center" font-size="12px" height="20px">Inventory</td>
+                    <td rowspan="6">
+                        <table class="header" width="100%">  
+                            <tr>
+                                <td font-size="8px" width="65%" align="right" line-height="15px">Page : </td>
+                                <td font-size="8px" width="35%" align="left" line-height="15px"> <pagenumber/> / <totalpages/></td>
+                            </tr>
+                            <tr>
+                                <td font-size="8px" width="65%" align="right" line-height="15px">Date : </td>
+                                <td font-size="8px" width="35%" align="left" line-height="15px"> ${additional.currentDate} </td>
+                            </tr>
+                            <tr>
+                                <td font-size="8px" width="65%" align="right" line-height="15px">Time : </td>
+                                <td font-size="8px" width="35%" align="left" line-height="15px"> ${additional.time} </td>
+                            </tr>
+                            <tr>
+                                <td font-size="8px" width="65%" align="right" line-height="15px">REF_ID : </td>
+                                <td font-size="8px" width="35%" align="left" line-height="15px"> </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" font-size="12px">สิ้นสุดงวด เดือน${additional.monthWord}</td>
+                </tr>
+                <tr>
+                    <td align="center" font-size="12px" height="10px"></td>
+                </tr>
+                <tr>
+                    <td align="center" font-size="12px">รายงานสต็อกคงเหลือ</td>
+                </tr>
+                <tr>
+                    <td align="center" font-size="12px" height="5px"></td>
+                </tr>
+                <tr>
+                    <td align="center" font-size="12px">สาขา ${data.location}</td>
+                </tr>
+            </table>
+        </macro>
+    </macrolist>
+    <style type="text/css">
+        * {
+            font-family: NotoSans,NotoSansThai;
+		}
+		table {
+			font-size: 9pt;
+			table-layout: fixed;
+		}
+        th {
+            font-weight: bold;
+            font-size: 8pt;
+            text-align: center;
+            align: center;
+            vertical-align: middle;
+            padding: 5px 6px 3px;
+            background-color: #e3e3e3;
+            color: #333333;
+        }
+        td {
+            padding: 4px 6px;
+        }
+		td p { align:left }
+        b {
+            font-weight: bold;
+            color: #333333;
+        }
+        table.header td {
+            padding: 0px;
+            font-size: 10pt;
+        }
+        table.footer td {
+            padding: 0px;
+            font-size: 8pt;
+        }
+        table.itemtable th {
+            padding-bottom: 10px;
+            padding-top: 10px;
+        }
+        table.body td {
+            padding-top: 2px;
+        }
+        table.total {
+            page-break-inside: avoid;
+        }
+        tr.totalrow {
+            background-color: #e3e3e3;
+            line-height: 200%;
+        }
+        td.totalboxtop {
+            font-size: 12pt;
+            background-color: #e3e3e3;
+        }
+        td.addressheader {
+            font-size: 8pt;
+            padding-top: 6px;
+            padding-bottom: 2px;
+        }
+        td.address {
+            padding-top: 0px;
+        }
+        td.totalboxmid {
+            font-size: 28pt;
+            padding-top: 20px;
+            background-color: #e3e3e3;
+        }
+        td.totalboxbot {
+            background-color: #e3e3e3;
+            font-weight: bold;
+        }
+        span.title {
+            font-size: 28pt;
+        }
+        span.number {
+            font-size: 16pt;
+        }
+        span.itemname {
+            font-weight: bold;
+            line-height: 150%;
+        }
+        hr {
+            width: 100%;
+            color: #d3d3d3;
+            background-color: #d3d3d3;
+            height: 1px;
+        }
+
+        .datatable table {
+            width: 100%;
+            border: 0.5px solid black;
+        }
+
+        .datatable th, .datatable td {
+            border: 0.5px solid black;
+            padding: 5px;
+        }
+
+        .list-data {
+          border-width: 0 1px 0 0px !important;
+        }
+
+        .list-data-amount {
+          border-width: 0 0px 0 0px !important;
+        }
+
+        td.total {
+            border: 0px solid black;
+            border-bottom: 1px solid black;
+        }
+</style>
+</head>
+
+<#assign datas = data.data>
+
+<body header="nlheader" header-height="10%" padding="0.5in 0.5in 0.5in 0.5in" size="A4-landscape">
+<!--  footer="nlfooter"  -->
+<!--  header-height="23%" -->
+<!-- footer-height="12%" -->
+   <!-- List Order -->
+
+    <table class="datatable" width="100%" style="border: 0.5px solid black;">
+        <thead>
+        <tr>
+            <th colspan="10" style="border: 0.5px solid black;" align="center" height="20px">ผลิตภัณฑ์</th>
+            <th colspan="7" style="border: 0.5px solid black;" align="center" height="20px">ชนิด</th>
+            <!-- <th colspan="21" style="border: 0.5px solid black;" align="center" height="20px">หมวด</th> -->
+            <th colspan="20" style="border: 0.5px solid black;" align="center" height="20px">รหัส</th>
+            <th colspan="20" style="border: 0.5px solid black;" align="center" height="20px">ซีเรี่ยล</th>
+            <th colspan="10" style="border: 0.5px solid black;" align="center" height="20px">ขนาด</th>
+            <th colspan="23" style="border: 0.5px solid black;" align="center" height="20px">จำนวนชิ้น</th>
+            <th colspan="23" style="border: 0.5px solid black;" align="center" height="20px">น้ำหนัก g.</th>
+            <th colspan="25" style="border: 0.5px solid black;" align="center" height="20px">ราคาทุน</th>
+        </tr>
+        </thead>
+
+       
+        <#assign product = "">
+        <#assign submodel = "">
+
+
+
+        <!-- Detail -->
+        <#list datas as data>
+            <#assign total_qty = 0>
+            <#assign total_weight = 0>
+            <#assign total_price = 0>
+            <tr>
+                <td colspan="10" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="left" height="20px">${data.productcode}</td>
+                <#assign sub_total_qty = 0>
+                <#assign sub_total_weight = 0>
+                <#assign sub_total_price = 0>
+                <#assign product = data.productcode>
+
+
+                <#list data.data as pData>
+                    <#assign submodel = pData.submodel>
+
+                    <#if pData?index == 0>
+                        <td colspan="7" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="left" height="20px">${pData.submodel}</td>
+                        <#list pData.data as subData>
+                            <#if subData?index == 0>
+                                <td colspan="20" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="left" height="20px">${subData.item}</td>
+                                <td colspan="20" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="left" height="20px">${subData.serial}</td>
+                                <td colspan="10" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="left" height="20px">${subData.size}</td>
+                                <td colspan="23" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="right" height="20px">${subData.quantity?number?string(",##0")}</td>
+                                <td colspan="23" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="right" height="20px">${subData.weight?number?string(",##0.00")}</td>
+                                <td colspan="25" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="right" height="20px">${subData.price?number?string(",##0.00")}</td>
+                            
+                                <#assign sub_total_qty = sub_total_qty + subData.quantity?number>
+                                <#assign sub_total_weight = sub_total_weight + subData.weight?number>
+                                <#assign sub_total_price = sub_total_price + subData.price?number>
+                                <#assign total_qty = total_qty + subData.quantity?number>
+                                <#assign total_weight = total_weight + subData.weight?number>
+                                <#assign total_price = total_price + subData.price?number>
+                            </#if>
+
+
+                        </#list>
+                    </tr>
+
+                    <#else>
+                    
+                        <#list pData.data as subData>
+                            <#if subData?index != 0>
+                            <tr>
+                                <td colspan="10" style="border: 0px solid black" border-left="0.5px" border-right="0.5px" align="left" height="20px"></td>
+                                <td colspan="7" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="left" height="20px">${pData.submodel}</td>
+                                <td colspan="20" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="left" height="20px">${subData.item}</td>
+                                <td colspan="20" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="left" height="20px">${subData.serial}</td>
+                                <td colspan="10" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="left" height="20px">${subData.size}</td>
+                                <td colspan="23" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="right" height="20px">${subData.quantity?number?string(",##0")}</td>
+                                <td colspan="23" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="right" height="20px">${subData.weight?number?string(",##0.00")}</td>
+                                <td colspan="25" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="right" height="20px">${subData.price?number?string(",##0.00")}</td>
+                            </tr>
+                            <#assign sub_total_qty = sub_total_qty + subData.quantity?number>
+                            <#assign sub_total_weight = sub_total_weight + subData.weight?number>
+                            <#assign sub_total_price = sub_total_price + subData.price?number>
+
+                            </#if>
+                        </#list>
+                                        
+
+                    </#if>
+
+
+                   <!-- <#list pData.data as subData>
+                            <#if subData?index == 0>
+                                <td colspan="7" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="left" height="20px">${pData.submodel}</td>
+                                <td colspan="20" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="left" height="20px">${subData.item}</td>
+                                <td colspan="20" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="left" height="20px">${subData.serial}</td>
+                                <td colspan="10" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="left" height="20px">${subData.size}</td>
+                                <td colspan="23" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="right" height="20px">${subData.quantity?number?string(",##0")}</td>
+                                <td colspan="23" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="right" height="20px">${subData.weight?number?string(",##0.00")}</td>
+                                <td colspan="25" rowspan="0" style="border: 0.5px solid black;" border-bottom="0px" align="right" height="20px">${subData.price?number?string(",##0.00")}</td>
+                            </tr>
+                            <#else>
+                            <tr>
+                                <td colspan="10" style="border: 0px solid black" border-left="0.5px" border-right="0.5px" align="left" height="20px"></td>
+                                <td colspan="7" style="border:0px solid black;" border-left="0.5px" border-right="0.5px" align="left" height="20px"></td>
+                                <td colspan="20" style="border: 0.5px solid black;" align="left" height="20px">${subData.item}</td>
+                                <td colspan="20" style="border: 0.5px solid black;" align="left" height="20px">${subData.serial}</td>
+                                <td colspan="10" style="border: 0.5px solid black;" align="left" height="20px">${subData.size}</td>
+                                <td colspan="23" style="border: 0.5px solid black;" align="right" height="20px">${subData.quantity?number?string(",##0")}</td>
+                                <td colspan="23" style="border: 0.5px solid black;" align="right" height="20px">${subData.weight?number?string(",##0.00")}</td>
+                                <td colspan="25" style="border: 0.5px solid black;" align="right" height="20px">${subData.price?number?string(",##0.00")}</td>
+                            </tr>
+                            </#if>
+                    </#list> -->
+                   
+
+
+                <tr>
+                    <td colspan="10" rowspan="0" style="border: 0.5px solid black;" border-top="0px" border-bottom="0px" border-right="0.5px" align="left" height="20px"></td>
+                    <td colspan="57" rowspan="0" style="border: 0.5px solid black;" border-top="0.5px" border-left="0.5px" align="left" height="20px"><b>${submodel} Total</b></td>
+                    <td colspan="23" style="border: 0.5px solid black;" align="right"  height="20px">${sub_total_qty?string(",##0")}</td>
+                    <td colspan="23" style="border: 0.5px solid black;" align="right" height="20px">${sub_total_weight?string(",##0.00")}</td>
+                    <td colspan="25" style="border: 0.5px solid black;" align="right" height="20px">${sub_total_price?string(",##0.00")}</td>
+                </tr>
+                <#assign total_qty = total_qty + sub_total_qty>
+                <#assign total_weight = total_weight + sub_total_weight>
+                <#assign total_price = total_price + sub_total_price>
+                </#list>
+                <!-- รวมชนิด -->
+                
+            <tr>
+                <td colspan="67" rowspan="0" style="border: 0.5px solid black;" border-left="0.5px" align="left" height="20px"><b>${product} Total</b></td>
+                <td colspan="23" style="border: 0.5px solid black;" align="right"  height="20px">${total_qty?string(",##0")}</td>
+                <td colspan="23" style="border: 0.5px solid black;" align="right" height="20px">${total_weight?string(",##0.00")}</td>
+                <td colspan="25" style="border: 0.5px solid black;" align="right" height="20px">${total_price?string(",##0.00")}</td>
+            </tr>
+        </#list>
+        
+    </table>
+<!-- Total table -->
+    <!-- <table class="total" width="100%" style="border: 0px solid black;" border-bottom="1px solid black">
+        <tr>
+            <td colspan="32" align="left" height="20px">Total</td>
+            <td colspan="21" align="right" height="20px">${total_qty?string(",##0")}</td>
+            <td colspan="21" align="right" height="20px">${total_weight?string(",##0.00")}</td>
+            <td colspan="21" align="right" height="20px">${total_cost?string(",##0.00")}</td>
+            <td colspan="21" align="right" height="20px">${total_price?string(",##0.00")}</td>
+        </tr>
+    </table> -->
+</body>
+</pdf>
+</#list>
+</pdfset>
